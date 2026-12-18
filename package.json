@@ -1,0 +1,16 @@
+{
+  "name": "py-js-security-academies",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "pysec",
+    "js-security"
+  ],
+  "scripts": {
+    "test": "node scripts/verify-lessons.mjs",
+    "build:pysec": "npm --prefix pysec run build",
+    "build:js-security": "npm --prefix js-security run build",
+    "build": "npm run build:pysec && npm run build:js-security"
+  }
+}
