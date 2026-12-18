@@ -284,6 +284,7 @@ async function runJsInVm(code) {
       },
     },
     alert: (msg) => outputs.push('[alert] ' + fmt(msg)),
+    
     URL,
     TextEncoder,
     TextDecoder,
@@ -292,6 +293,16 @@ async function runJsInVm(code) {
     ArrayBuffer,
     DataView,
     Promise,
+    btoa: (str) => Buffer.from(String(str), 'binary').toString('base64'),
+    atob: (b64) => Buffer.from(String(b64), 'base64').toString('binary'),
+    crypto: globalThis.crypto || {
+      getRandomValues: (arr) => {
+        for (let i = 0; i < arr.length; i++) {
+          arr[i] = Math.floor(Math.random() * 256);
+        }
+        return arr;
+      },
+    },
     setTimeout: (fn, delay = 0, ...args) => {
       const capped = Math.min(Number(delay) || 0, 120);
       const id = setTimeout(() => {
