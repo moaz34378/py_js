@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Security Academy // JavaScript 100 مستوى + Red/Blue Team</title>
+  <link rel="stylesheet" href="./src/styles/index.css">
+</head>
+<body>
+  <div id="bgLayer" aria-hidden="true">
+    <div class="bgi" id="bgAurora"></div>
+    <div class="bgi" id="bgShield">
+      <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="shG" cx=".5" cy=".5" r=".6">
+            <stop offset="0" stop-color="#7dd3fc" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="700" height="400" fill="url(#shG)"/>
+        <g fill="none" stroke="#7dd3fc" stroke-opacity=".35">
+          <g class="orbA">
+            <circle cx="350" cy="200" r="230" stroke-dasharray="4 10"/>
+            <circle cx="350" cy="-30" r="6" fill="#f0abfc" stroke="none"/>
+          </g>
+          <g class="orbB">
+            <circle cx="350" cy="200" r="165" stroke="#f0abfc" stroke-opacity=".35"/>
+            <circle cx="515" cy="200" r="6" fill="#7dd3fc" stroke="none"/>
+          </g>
+        </g>
+        <g transform="translate(350 200) scale(1.5)" class="shieldPulse">
+          <path d="M0 -62 L48 -40 V10 C48 40 24 58 0 68 C-24 58 -48 40 -48 10 V-40Z" fill="#7dd3fc" fill-opacity=".10" stroke="#7dd3fc" stroke-opacity=".8" stroke-width="2.5"/>
+          <rect x="-16" y="-8" width="32" height="26" rx="4" fill="#7dd3fc" fill-opacity=".22" stroke="#f0abfc" stroke-width="2"/>
+          <path d="M-9 -8 V-18 A9 9 0 0 1 9 -18 V-8" fill="none" stroke="#f0abfc" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="bgi" id="bgDots"></div>
+  </div>
+
+  <div class="header-wrap scanline">
+    <header class="header container">
+      <div class="brand">
+        <div class="brand-icon"><span>&gt;_</span></div>
+        <div>
+          <div class="brand-title glow-text">JS Security Academy</div>
+          <div class="brand-sub" data-i18n="brand_sub">JavaScript · Injection Theory · Red/Blue Team</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="mapBtn" class="btn btn-outline-cyan" data-i18n="map">🗺️ خريطة المستويات</button>
+        <button id="adminBtn" class="btn btn-outline-cyan" data-i18n="admin">🔑 أدمن</button>
+        <button id="langBtn" class="btn btn-outline-cyan" title="Language / اللغة">🌐 EN</button>
+        <div class="theme-wrap">
+          <button id="themeBtn" class="btn btn-outline-cyan" aria-haspopup="true">🎨</button>
+          <div id="themePanel" role="menu">
+            <h4 data-i18n="bg_h">الخلفية</h4>
+            <div class="opt-row">
+              <button class="opt" data-bg="aurora" data-i18n="bg_aurora">🌌 شفق</button>
+              <button class="opt" data-bg="shield" data-i18n="bg_shield">🛡️ درع</button>
+              <button class="opt" data-bg="dots" data-i18n="bg_dots">⚪ نقاط</button>
+              <button class="opt" data-bg="none" data-i18n="bg_none">⬛ سادة</button>
+            </div>
+            <h4 data-i18n="motion_h">الحركة</h4>
+            <div class="opt-row">
+              <button class="opt" data-motion="on" data-i18n="motion_on">▶ تشغيل</button>
+              <button class="opt" data-motion="off" data-i18n="motion_off">⏸ إيقاف</button>
+            </div>
+            <h4 data-i18n="fs_h">حجم الخط</h4>
+            <div class="opt-row">
+              <button class="opt" id="fsMinus">A−</button>
+              <button class="opt" id="fsReset">100%</button>
+              <button class="opt" id="fsPlus">A+</button>
+            </div>
+            <h4 data-i18n="prog_h">التقدّم (JSON)</h4>
+            <div class="opt-row">
+              <button class="opt" id="exportProgBtn" type="button" data-i18n="prog_export">⬇ تصدير</button>
+              <button class="opt" id="importProgBtn" type="button" data-i18n="prog_import">⬆ استيراد</button>
+              <input id="importProgFile" type="file" accept="application/json,.json" class="hidden">
+            </div>
+          </div>
+        </div>
+        <div class="xp-block">
+          <div class="xp-label" id="xpLabelText">TOTAL XP</div>
+          <div id="headerXp" class="xp-value glow-text mono"></div>
+          <div id="hintBal" class="hint-bal mono"></div>
+        </div>
+        <div class="xp-track"><div id="headerXpBar" class="xp-fill"></div></div>
+      </div>
+    </header>
+    <div class="container track-row">
+      <button class="track-btn" data-track="fundamentals" data-i18n="tr_fund">🟢 أساسيات JavaScript (100)</button>
+      <button class="track-btn" data-track="theory" data-i18n="tr_theory">📘 نظرية الحقن الشاملة</button>
+      <button class="track-btn" data-track="red" data-i18n="tr_red">🔴 الفريق الأحمر (50)</button>
+      <button class="track-btn" data-track="blue" data-i18n="tr_blue">🔵 الفريق الأزرق (50)</button>
+    </div>
+  </div>
+
+  <div class="container nav-row" id="navRow">
+    <div id="moduleTag" class="pill mono"></div>
+    <div class="nav-controls">
+      <button id="prevBtn" class="btn btn-ghost" data-i18n="prev">◀ السابق</button>
+      <span id="lessonCounter" class="counter mono"></span>
+      <button id="nextBtn" class="btn btn-ghost" data-i18n="next">التالي ▶</button>
+    </div>
+  </div>
+
+  <div id="toastHost"></div>
+
+  <div id="mapModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 class="modal-title glow-text" id="mapTitle">🗺️ خريطة المستويات</h2>
+        <button id="closeMapBtn" class="modal-close">✕</button>
+      </div>
+      <div id="mapContent"></div>
+    </div>
+  </div>
+
+  <main class="container main-grid" id="lessonView">
+    <section class="panel panel-green panel-scroll fade-in" id="explainPane">
+      <div>
+        <span id="lessonBadge" class="lesson-badge mono"></span>
+        <h2 id="lessonTitle" class="lesson-title"></h2>
+      </div>
+      <div>
+        <h3 class="section-label"><span class="mono">#</span> <span data-i18n="sec_explain">الشرح</span></h3>
+        <p id="lessonExplain" class="body-text"></p>
+      </div>
+      <div class="callout callout-green" id="importanceBox">
+        <h3 data-i18n="sec_imp">🛡️ أهميته في الأمن السيبراني</h3>
+        <p id="lessonImportance"></p>
+      </div>
+      <div class="callout callout-cyan" id="exampleBox">
+        <h3 data-i18n="sec_ex">💡 مثال إضافي</h3>
+        <p id="lessonExample" class="mono lesson-example"></p>
+      </div>
+      <div class="callout callout-red" id="mistakesBox">
+        <h3 data-i18n="sec_mis">⚠️ أخطاء شائعة يقع فيها المبتدئون</h3>
+        <ul id="lessonMistakes"></ul>
+      </div>
+      <div class="callout callout-red" id="noteBox">
+        <h3 id="noteTitle">📝 ملاحظة مهمة</h3>
+        <p id="lessonNote"></p>
+      </div>
+      <div class="callout callout-cyan" id="scenarioBox">
+        <h3 data-i18n="sec_scn">🧪 الكود المرجعي (محاكاة آمنة)</h3>
+        <div id="lessonScenario" class="code-block mono"></div>
+      </div>
+      <div class="callout callout-amber">
+        <h3 data-i18n="sec_ch">🎯 التحدي المطلوب</h3>
+        <p id="lessonChallenge"></p>
+      </div>
+      <div class="panel-footer mono">
+        <span id="lessonProgressLabel"></span>
+        <span class="xp-tag">+10 XP</span>
+      </div>
+    </section>
+
+    <section class="panel panel-cyan fade-in" id="editorPane">
+      <div class="editor-head">
+        <h3><span class="dot dot-green"></span> code_editor.js</h3>
+        <div class="window-dots">
+          <span class="wd-red"></span>
+          <span class="wd-amber"></span>
+          <span class="wd-green"></span>
+        </div>
+      </div>
+
+      <div id="codeEditor" class="cm-host"></div>
+
+      <div class="btn-row">
+        <button id="runBtn" class="btn btn-outline-cyan btn-grow" data-i18n="run">▶ تشغيل الكود</button>
+        <button id="submitBtn" class="btn btn-outline-green btn-grow" data-i18n="submit">✔ إرسال الحل</button>
+        <button id="hintBtn" class="btn btn-outline-amber btn-fixed">💡 تلميح</button>
+        <button id="resetBtn" class="btn btn-solid" data-i18n-title="reset_title" title="إعادة تعيين الكود">↺</button>
+      </div>
+
+      <div id="hintBox" class="hint-box mono"></div>
+
+      <div>
+        <div class="terminal-head">
+          <h3><span class="dot dot-gray"></span> terminal — javascript (real execution)</h3>
+          <button id="clearTerminalBtn" class="clear-btn mono">clear</button>
+        </div>
+        <div id="terminal" class="mono"><span style="color:var(--dim)">$ </span><span class="caret"></span></div>
+      </div>
+
+      <div>
+        <div class="xp-row-labels mono">
+          <span id="xpNowLabel">XP هذا الدرس: 0/10</span>
+          <span id="statusLabel">لم تُحل بعد</span>
+        </div>
+        <div class="xp-track2"><div id="lessonXpBar" class="xp-fill2"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="theory-view hidden" id="theoryView">
+    <div class="theory-box" id="theoryBox"></div>
+  </div>
+
+  <footer class="mono" data-i18n="footer">JS Security Academy — تنفيذ جافاسكريبت حقيقي عبر Web Worker مع مهلة أمان، بيئة محاكاة آمنة بالكامل</footer>
+
+  <div id="hintModal" class="dialog-overlay">
+    <div class="dialog-box dialog-box--amber">
+      <p id="hintModalMsg" class="dialog-msg"></p>
+      <div class="dialog-actions">
+        <button id="hintModalOk" class="btn btn-outline-amber"></button>
+        <button id="hintModalCancel" class="btn btn-ghost"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="dialog-overlay dialog-overlay--top">
+    <div class="dialog-box dialog-box--cyan">
+      <h3 class="dialog-title" data-i18n="adm_title">🔑 فتح الأدمن</h3>
+      <input id="adminPw" class="dialog-input" type="password" data-i18n-ph="adm_ph" placeholder="كلمة السر" autocomplete="off">
+      <div id="adminMsg" class="dialog-err"></div>
+      <div class="dialog-actions">
+        <button id="adminOk" class="btn btn-outline-cyan" data-i18n="adm_open">فتح</button>
+        <button id="adminCancel" class="btn btn-ghost" data-i18n="adm_cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

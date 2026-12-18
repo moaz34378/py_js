@@ -1,0 +1,61 @@
+{
+  "title": "Comprehensive Injection Theory — From the Basics to the Red and Blue Teams",
+  "sections": [
+    {
+      "h": "What Is Injection?",
+      "p": "Injection is a whole class of security vulnerabilities that occur when untrusted input (coming from a user or an external source) is mixed with instructions or commands that are supposed to stay fixed, so that the input can completely change the system's intended behavior. The root problem is always the same: the lack of a clear, strict separation between 'data' and 'instructions' at some point in the system."
+    },
+    {
+      "h": "Why Does Injection Happen in the First Place?",
+      "p": "In many systems, commands (database queries, operating system commands, HTML or JavaScript code) are built by combining fixed text with variable values coming from the user, often using direct String Concatenation. When the variable part is not clearly distinguished from the fixed part at the structural level (not just visually), any user who controls the variable part can 'break' the boundaries of the expected value and add new instructions that were never intended."
+    },
+    {
+      "h": "The Main Classification of Injection Types",
+      "list": [
+        "SQL Injection — injecting additional SQL commands through inputs that are concatenated directly into relational database queries.",
+        "XSS (Cross-Site Scripting) — injecting JavaScript code that runs in another victim's browser, divided into three types: Reflected, Stored, and DOM-based.",
+        "Command Injection — injecting additional operating system commands through inputs passed to a command-line interface (Shell) behind the scenes.",
+        "Code Injection — injecting full programming code that is actually executed (via eval or similar), not just displaying content.",
+        "NoSQL Injection — exploiting the ability of databases such as MongoDB to accept JSON objects containing special query operators (such as $ne, $gt) instead of simple text values.",
+        "LDAP Injection — altering the structure of LDAP directory queries (often used in enterprise identity and access management systems).",
+        "Template Injection (SSTI) — injecting expressions into server-side template engines (such as Jinja2, Twig) that are executed as real code.",
+        "Header / CRLF Injection — injecting \\r\\n characters into HTTP header values to break the header structure and add new ones.",
+        "Prototype Pollution — a vulnerability specific to languages with a prototype-based inheritance system such as JavaScript, where a __proto__ key is injected to affect all objects in the system.",
+        "XXE (XML External Entity) — exploiting XML processors that allow defining External Entities to read system files or make unauthorized network requests."
+      ]
+    },
+    {
+      "h": "The Common Denominator of All These Types",
+      "p": "Despite the apparent technical differences between SQL Injection, XSS and command injection, the core mechanism is always identical: untrusted input reaches a place where it is interpreted as instructions (a query, a command, code) instead of being treated as fixed raw data. Understanding this common denominator makes learning any new kind of injection much faster, because the basic questions stay the same: where is data combined with instructions? And how can the boundaries of the expected value be 'broken'?"
+    },
+    {
+      "h": "The Injection Exploitation Lifecycle (Red Team Perspective)",
+      "list": [
+        "Discovery — identifying potential entry points (form fields, URL parameters, headers, file uploads) and testing each one first with harmless test inputs to observe unexpected behavior.",
+        "Analysis — understanding the exact context in which the input is inserted (HTML text? an attribute? an SQL query? a Shell command?) because the appropriate injection form differs completely depending on the context.",
+        "Crafting — building a Payload designed specifically to break the discovered context and execute a specific behavior, retrying and adjusting the payload when encountering filters or partial protection.",
+        "Confirmation — proving the exploit succeeded with clear, non-destructive evidence (such as a simple alert call), without causing actual damage or accessing data outside the authorized testing scope.",
+        "Reporting — accurately recording the steps to reproduce the vulnerability, the potential impact, and a specific fix recommendation; the step that turns ethical security testing into real value for the organization."
+      ]
+    },
+    {
+      "h": "The Comprehensive Defense Strategy (Blue Team Perspective)",
+      "list": [
+        "Strict separation between data and instructions — the real root solution (parameterized queries in SQL, safe DOM APIs instead of building HTML strings, passing real functions instead of strings to eval/setTimeout).",
+        "Context-aware Output Encoding — the same value may need different sanitization depending on where it is displayed (HTML text, an attribute, JavaScript, a URL).",
+        "Strict Input Validation — rejecting any input that doesn't exactly match the expected shape, always preferring allow-lists over deny-lists.",
+        "The Principle of Least Privilege — even if an injection succeeds, restricting the privileges of the database account or the executing process limits the actual possible damage.",
+        "Defense in Depth — not relying on a single security measure only (such as CSP alone, or one sanitization only), but stacking several independent layers that reduce the likelihood of any single attack that breaks through one layer.",
+        "Logging & Monitoring — even with the best defenses, you must assume they may fail and be ready to detect any successful exploitation quickly through detailed logs and effective alerts."
+      ]
+    },
+    {
+      "h": "Why Does Learning Both Sides (Red and Blue) Make a Real Difference?",
+      "p": "Understanding how attacks actually work (not just in theory) makes defense far more accurate and realistic; you know exactly what the attacker is trying to do and which shallow filters they will bypass easily. Conversely, understanding the correct defense principles makes your work as an ethical penetration tester more valuable, because you not only prove a vulnerability exists but can also confidently and accurately suggest the correct root fix."
+    },
+    {
+      "h": "An Important Ethical and Legal Reminder",
+      "p": "All the techniques in the Red and Blue Team modules here are designed to work exclusively inside safe, completely isolated simulation environments within this educational page, and do not target any real system whatsoever. Real ethical penetration testing on actual systems always requires explicit, prior written authorization from the system owner (a clearly defined Scope); doing so without authorization, even with good intentions, is considered a cybercrime in most countries regardless of intent."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+.skip-link {
+  position: fixed;
+  top: -60px;
+  inset-inline-start: 8px;
+  z-index: 100000;
+  background: #fbbf24;
+  color: #0b1220;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid #fbbf24 !important;
+  outline-offset: 2px !important;
+}
+
+#codeEditor .cm-content:focus-visible {
+  outline: none !important;
+}
+
+#codeEditor .cm-editor.cm-focused {
+  outline: 3px solid #fbbf24 !important;
+  outline-offset: 0 !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .track-btn,
+  .level-btn {
+    border: 1px solid ButtonText !important;
+  }
+}
