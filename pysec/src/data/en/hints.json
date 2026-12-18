@@ -1,0 +1,402 @@
+{
+  "1": [
+    "An f before the quotes lets you put a variable inside { }.",
+    "Shape: print(f\"text {variable}\")"
+  ],
+  "2": [
+    "type() returns a value's type, and print displays it.",
+    "Shape: print(type(___))"
+  ],
+  "3": [
+    "Regular division uses the / symbol.",
+    "Shape: rate = ___ / ___\nprint(rate)"
+  ],
+  "4": [
+    "Put the value of user_ip inside an f-string.",
+    "Shape: print(f\"... {user_ip} ...\")"
+  ],
+  "5": [
+    "Slicing from the start is written [:number] and stops before that number.",
+    "Shape: print(log_line[:___])"
+  ],
+  "6": [
+    "Inside { } you can write a whole comparison.",
+    "Shape: print(f\"... {failed ___ threshold}\")"
+  ],
+  "7": [
+    "Convert the text to a number with int() before any arithmetic.",
+    "Shape: print(int(___) + 1)"
+  ],
+  "8": [
+    "Join the two conditions with and inside print.",
+    "Shape: print(port == ___ and protocol == \"___\")"
+  ],
+  "9": [
+    "The if line ends with a colon, and its block is indented below it.",
+    "Shape: if attempts ___ 3:\n    print(___)"
+  ],
+  "10": [
+    "Start with the highest limit and go down: if, then elif, then else.",
+    "Shape: if ... >= 8: ...\nelif ... >= 4: ...\nelse: ..."
+  ],
+  "11": [
+    "The loop continues while the counter is above zero; don't forget to decrease it.",
+    "Shape: while attempts > 0:\n    print(...)\n    attempts ___"
+  ],
+  "12": [
+    "range stops before its last number, so the end must be one larger.",
+    "Shape: for i in range(___, ___):\n    print(i)"
+  ],
+  "13": [
+    "Test i inside the loop and stop it with break.",
+    "Shape: if i == ___:\n    ___"
+  ],
+  "14": [
+    "The append method adds an item to the end of the list.",
+    "Shape: the_list.append(\"___\")\nprint(the_list)"
+  ],
+  "15": [
+    "The key is written inside [ ] after the dictionary name.",
+    "Shape: print(event[\"___\"])"
+  ],
+  "16": [
+    "A tuple is created with parentheses and a comma between the items.",
+    "Shape: connection = (\"___\", ___)"
+  ],
+  "17": [
+    "The set() function removes duplicates automatically.",
+    "Shape: unique = set(___)"
+  ],
+  "18": [
+    "Write the expression and the condition inside [ ] on one line.",
+    "Shape: [p for p in ports if p ___ 1000]"
+  ],
+  "19": [
+    "Compare the port between the two limits in one line and return it.",
+    "Shape: return 0 <= port <= ___"
+  ],
+  "20": [
+    "return sends the value out, and a conditional expression fits in one line.",
+    "Shape: return \"High\" if score ___ 7 else \"___\""
+  ],
+  "21": [
+    "The function is already defined; you only need to call it.",
+    "Pass only one value (the host) and don't pass the port."
+  ],
+  "22": [
+    "A for loop over details handles each item.",
+    "Shape: for d in details:\n    ___"
+  ],
+  "23": [
+    "The recursive call decreases n each time.",
+    "Shape: countdown(n ___ 1)"
+  ],
+  "24": [
+    "A lambda takes a parameter and returns an expression directly.",
+    "Shape: square = lambda x: x ___ x"
+  ],
+  "25": [
+    "filter takes a function and a list, and list converts the result.",
+    "Shape: list(filter(lambda p: p ___ 1024, ports))"
+  ],
+  "26": [
+    "Put the conversion inside try and the handling inside except.",
+    "Shape: try:\n    int(___)\nexcept:\n    print(___)"
+  ],
+  "27": [
+    "raise throws the exception when the condition is met.",
+    "Shape: if ip == \"\":\n    raise ___(...)"
+  ],
+  "28": [
+    "split by the \n separator gives you the list of lines, and len counts them.",
+    "Shape: len(___.split(___))"
+  ],
+  "29": [
+    "Use an f-string to place the variable inside the message.",
+    "Shape: print(f\"Writing to report.txt: {___}\")"
+  ],
+  "30": [
+    "After import math, call the function as math.name.",
+    "Shape: print(math.___(attempts))"
+  ],
+  "31": [
+    "The class name with parentheses creates an object.",
+    "Shape: firewall = ___()\nprint(type(firewall))"
+  ],
+  "32": [
+    "Inside __init__, attach the parameter to the object through self.",
+    "Shape: self.ip = ___"
+  ],
+  "33": [
+    "startswith checks the beginning of the text.",
+    "Shape: return self.ip.startswith(\"___\")"
+  ],
+  "34": [
+    "The child class defines a new method like any class.",
+    "Shape: def block(self):\n    print(___)"
+  ],
+  "35": [
+    "Compare the passed value with the private attribute and return the result.",
+    "Shape: return value ___ self.__password"
+  ],
+  "36": [
+    "Define a method with the same name alert inside Firewall.",
+    "Shape: def alert(self):\n    print(___)"
+  ],
+  "37": [
+    "__str__ returns text; it doesn't print it.",
+    "Shape: def __str__(self):\n    return f\"[ALERT] {___}\""
+  ],
+  "38": [
+    "Count the dots with the count method.",
+    "Shape: return ip.count(\"___\") == 3"
+  ],
+  "39": [
+    "Call each function by name with parentheses, scanning first.",
+    "Shape: ___()\n___()"
+  ],
+  "40": [
+    "assert is followed by the comparison condition.",
+    "Shape: assert classify(5) ___ \"Low\""
+  ],
+  "41": [
+    "os.path.exists checks whether the path exists.",
+    "Shape: print(os.path.exists(___))"
+  ],
+  "42": [
+    "sys.argv is a list; print it or one of its items.",
+    "Shape: print(sys.___)"
+  ],
+  "43": [
+    "now() gives you the current time.",
+    "Shape: print(datetime.datetime.___())"
+  ],
+  "44": [
+    "randint takes two inclusive limits.",
+    "Shape: print(random.randint(___, ___))"
+  ],
+  "45": [
+    "re.search(pattern, text) returns a match or None.",
+    "Shape: print(re.search(\"___\", log_line))"
+  ],
+  "46": [
+    "\\d+ matches one or more digits, and findall collects all the matches.",
+    "Shape: re.findall(r\"___\", log_line)"
+  ],
+  "47": [
+    "loads turns the text into a dictionary.",
+    "Shape: data = json.loads(___)\nprint(data[\"___\"])"
+  ],
+  "48": [
+    "Compare status_code with 200 in an if.",
+    "Shape: if status_code == ___:\n    ...\nelse:\n    ..."
+  ],
+  "49": [
+    "Thread takes the function in target, and start runs it.",
+    "Shape: t = threading.Thread(target=___)\nt.___()"
+  ],
+  "50": [
+    "gethostname is called with no arguments.",
+    "Shape: print(socket.___())"
+  ],
+  "51": [
+    "sha256 requires bytes, so use encode first.",
+    "Shape: hashlib.sha256(data.___()).___()"
+  ],
+  "52": [
+    "Compare the two values with == inside an if.",
+    "Shape: if hash1 == hash2: ...\nelse: ..."
+  ],
+  "53": [
+    "Turn the letter into a number with ord, shift it, then turn it back with chr.",
+    "Shape: result += chr((ord(char) - 65 + ___) % 26 + 65)"
+  ],
+  "54": [
+    "The same as encryption but with the opposite sign.",
+    "Shape: result += chr((ord(char) - 65 ___ shift) % 26 + 65)"
+  ],
+  "55": [
+    "The XOR symbol is ^ between the character's number and the key.",
+    "Shape: result.append(ord(char) ___ key)"
+  ],
+  "56": [
+    "b64encode requires bytes.",
+    "Shape: print(base64.b64encode(data.___()))"
+  ],
+  "57": [
+    "\\d matches a single digit.",
+    "Shape: print(re.search(r\"___\", password))"
+  ],
+  "58": [
+    "in checks whether an item is in a list.",
+    "Shape: if password ___ common_passwords:\n    print(...)"
+  ],
+  "59": [
+    "Loop over each port and ask: is it inside allowed_ports?",
+    "Shape: for p in incoming_ports:\n    if p in ___: ...\n    else: ..."
+  ],
+  "60": [
+    "Start a counter at zero and increase it when the word is found.",
+    "Shape: count = 0\nfor line in logs:\n    if \"___\" in line: count += 1"
+  ],
+  "61": [
+    "The pattern repeats four times, separated by the escaped dot.",
+    "Shape: \\d{1,3} four times, separated by \\."
+  ],
+  "62": [
+    "Use in for each word and join the two conditions with and.",
+    "Shape: if \"___\" in url and \"___\" in url:\n    print(...)"
+  ],
+  "63": [
+    "Use in, then else.",
+    "Shape: if incoming_ip ___ blacklist:\n    ...\nelse:\n    ..."
+  ],
+  "64": [
+    "Compare the text with the value \"777\".",
+    "Shape: if permissions == \"___\":\n    print(...)"
+  ],
+  "65": [
+    "Repeat 8 times and append a random digit converted to text.",
+    "Shape: for _ in range(___):\n    password += str(...)"
+  ],
+  "66": [
+    "Compare attempts with max_attempts using >.",
+    "Shape: if attempts ___ max_attempts:\n    print(...)"
+  ],
+  "67": [
+    "b64decode, then decode to get text.",
+    "Shape: print(base64.b64decode(___).decode(\"___\"))"
+  ],
+  "68": [
+    "Join the two conditions with and inside an if, then return the result.",
+    "Shape: if len(pw) >= ___ and re.search(...):\n    return \"Strong\""
+  ],
+  "69": [
+    "Loop over logs, check for the word Blocked, then extract the IP.",
+    "Shape: for line in logs:\n    if \"___\" in line:\n        print(re.findall(..., line))"
+  ],
+  "70": [
+    "The hash is ready; you just need to print the report with an f-string.",
+    "Shape: print(f\"[{___}] {___}: {___}\")"
+  ],
+  "71": [
+    "Print the message inside wrapper before calling func.",
+    "Shape: print(\"___\")\nreturn func()"
+  ],
+  "72": [
+    "The wrapper passes everything it receives to the original function.",
+    "Shape: return func(*___, **___)"
+  ],
+  "73": [
+    "yield produces the value and resumes the function where it stopped.",
+    "Shape: yield ___"
+  ],
+  "74": [
+    "sum with a generator expression in regular parentheses.",
+    "Shape: sum(p for p in ports if p ___ 1000)"
+  ],
+  "75": [
+    "Print a sentence that mentions with and why it is used.",
+    "Shape: print(\"Using with to ___\")"
+  ],
+  "76": [
+    "In __exit__, print text showing the scan has ended.",
+    "Shape: print(\"___\")"
+  ],
+  "77": [
+    "The compound condition fits in one line with return.",
+    "Shape: return 0 <= port <= ___"
+  ],
+  "78": [
+    "Check that the import, the decorator, and the fields are all present as required.",
+    "Run the code and make sure the output shows both fields."
+  ],
+  "79": [
+    "chain merges the lists, and list converts the result.",
+    "Shape: print(list(itertools.chain(___, ___)))"
+  ],
+  "80": [
+    "The decorator is written right above the function definition.",
+    "Shape: @___\ndef slow_check(ip): ..."
+  ],
+  "81": [
+    "{key: value for item in list}",
+    "Shape: port_status = {p: \"___\" for p in ports}"
+  ],
+  "82": [
+    "global is written before modifying the global variable.",
+    "Shape: global ___\nalert_count += 1"
+  ],
+  "83": [
+    "Router inherits the methods of both parent classes.",
+    "Call connect() and then log() on a Router object."
+  ],
+  "84": [
+    "The abstract class forces the child class to have scan.",
+    "Make sure scan is defined inside PortScanner."
+  ],
+  "85": [
+    "Print the member in the form Class.MEMBER.",
+    "Shape: print(Severity.___)"
+  ],
+  "86": [
+    "logging.warning takes the message text.",
+    "Shape: logging.warning(\"___\")"
+  ],
+  "87": [
+    "add_argument takes the argument name.",
+    "Shape: parser.add_argument(\"--___\")"
+  ],
+  "88": [
+    "The command is passed as a list of strings instead of one string.",
+    "Shape: subprocess.run([\"___\", \"___\"])"
+  ],
+  "89": [
+    "get takes the variable name, then the default value.",
+    "Shape: print(os.environ.get(\"___\", \"___\"))"
+  ],
+  "90": [
+    "asyncio.run receives the call of the function.",
+    "Shape: asyncio.run(___())"
+  ],
+  "91": [
+    "socket.socket takes the address family, then the type.",
+    "Shape: s = socket.socket(socket.___, socket.___)"
+  ],
+  "92": [
+    "Read the fields by their keys inside an f-string.",
+    "Shape: print(f\"{packet['src']} -> ...\")"
+  ],
+  "93": [
+    "0o777 means everyone can write, so print a warning.",
+    "Shape: print(\"Insecure: ___\")"
+  ],
+  "94": [
+    "The message must mention safe_load.",
+    "Shape: print(\"Use yaml.___ ...\")"
+  ],
+  "95": [
+    "assertTrue takes the comparison expression.",
+    "Shape: self.assertTrue(0 <= ___ <= 65535)"
+  ],
+  "96": [
+    "Set return_value, then call the object as if it were a function.",
+    "Shape: fake_api.return_value = \"___\"\nprint(fake_api())"
+  ],
+  "97": [
+    "Compare requested with tokens.",
+    "Shape: if requested ___ tokens:\n    print(\"___\")"
+  ],
+  "98": [
+    "Test whether the port is inside open_ports.",
+    "Shape: if p in open_ports:\n    report.append(f\"Port {p}: ___\")"
+  ],
+  "99": [
+    "Put severity between square brackets inside an f-string.",
+    "Shape: print(f\"[{___}] {___}\")"
+  ],
+  "100": [
+    "Loop over events and count the ones with severity HIGH.",
+    "Shape: count = 0\nfor e in events:\n    if e[\"severity\"] == \"___\":\n        count += 1"
+  ]
+}

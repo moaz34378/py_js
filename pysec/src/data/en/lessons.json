@@ -1,0 +1,1634 @@
+{
+  "1": {
+    "title": "Variables and Printing",
+    "ex": "A variable is a container for storing data, and print() displays values on the screen.",
+    "im": "Security systems constantly print event logs so that everything happening in the system can be traced.",
+    "example": "If you change username to a number like username = 123, print(f'{username}') still works, because an f-string automatically converts the value to text when displaying it.",
+    "mistakes": [
+      "Forgetting the letter f before the quotes when using {} — without it, {username} is printed literally instead of the actual value.",
+      "Mixing single and double quotes inside the same line can cause a syntax error in real Python."
+    ],
+    "ch": "Create a variable username with the value \"admin\" and print a welcome message that contains it using an f-string.",
+    "starter": "username = \"admin\"\n# Print a welcome message that includes the variable\n",
+    "checks": [
+      "Use an f-string inside print",
+      "Include {username} in the text"
+    ]
+  },
+  "2": {
+    "title": "Basic Types (str, int, float, bool)",
+    "ex": "Python detects a value's type automatically: text is str, whole numbers are int, decimals are float, and true/false values are bool.",
+    "im": "Knowing the correct type is essential when validating user input, to prevent security bugs.",
+    "example": "type(3.0) returns <class 'float'> even though the value looks like a whole number, because the decimal point is what actually decides the type.",
+    "mistakes": [
+      "Thinking '5' (text) and 5 (number) are the same — Python treats them completely differently in every calculation and comparison.",
+      "Forgetting that type() returns a special type object, not plain text, so it can't be compared directly with a string."
+    ],
+    "ch": "Create a variable port with the value 443 and print its type using type().",
+    "starter": "port = 443\n# Print the variable's type using type()\n",
+    "checks": [
+      "Use type(port)",
+      "Call print"
+    ]
+  },
+  "3": {
+    "title": "Arithmetic Operations",
+    "ex": "Python supports +, -, *, /, //, %, ** for arithmetic.",
+    "im": "Arithmetic is used to compute request rates when analyzing network traffic and detecting abnormal load.",
+    "example": "10 // 3 equals 3 (integer division), while 10 / 3 equals 3.333 (regular division) — the difference between // and / matters a lot in security calculations.",
+    "mistakes": [
+      "Using / when you actually need integer division //, which gives an unexpected decimal result.",
+      "Forgetting operator precedence: for example 2+3*4 equals 14, not 20."
+    ],
+    "ch": "You have requests=1200 and duration=60. Calculate the rate = requests/duration and print it.",
+    "starter": "requests = 1200\nduration = 60\n# Calculate the rate and print it\n",
+    "checks": [
+      "Divide requests by duration",
+      "Call print"
+    ]
+  },
+  "4": {
+    "title": "User Input (the input concept)",
+    "ex": "The input() function reads text from the user while the program runs. In this simulated environment we represent it with a ready-made variable.",
+    "im": "Many security tools ask the analyst to enter an IP address or a range to scan while running.",
+    "example": "In real Python, the line port = int(input('Enter port: ')) converts the text input straight into an integer you can compare.",
+    "mistakes": [
+      "Forgetting that input() always returns text (str), even if the user types digits, so you must convert with int() before any arithmetic.",
+      "Using input() inside a long loop without validating the input can make the program stop with an error."
+    ],
+    "ch": "You have simulated_input, which represents a value coming from input(). Store it in user_ip and print a message that includes it.",
+    "starter": "simulated_input = \"10.0.0.5\"\nuser_ip = simulated_input  # In real life: input(\"Enter IP: \")\n# Print a message that includes user_ip\n",
+    "checks": [
+      "Use an f-string",
+      "Include {user_ip}"
+    ]
+  },
+  "5": {
+    "title": "Strings and Slicing",
+    "ex": "You can access parts of a string using indexing and slicing: text[start:end].",
+    "im": "Analyzing security logs often requires extracting a specific part of a text line, such as the timestamp.",
+    "example": "log_line[-10:] returns the last 10 characters of the text; negative indexing counts from the end of the string instead of the start.",
+    "mistakes": [
+      "Mixing up text[10] (one character) and text[10:] (a slice); an IndexError can appear if the index is outside the string.",
+      "Forgetting that indexing in Python starts at 0, not 1."
+    ],
+    "ch": "You have log_line. Extract its first 10 characters (the timestamp) using slicing and print them.",
+    "starter": "log_line = \"2026-08-05 Failed login attempt\"\n# Extract the first 10 characters and print them\n",
+    "checks": [
+      "Slice log_line[:10]",
+      "Call print"
+    ]
+  },
+  "6": {
+    "title": "Advanced f-strings",
+    "ex": "f-strings let you embed expressions, comparisons, or calculations directly inside the text between {} braces.",
+    "im": "Formatting clear security alert messages helps analysts read them quickly during incidents.",
+    "example": "You can also format numbers directly inside an f-string, like f'{3.14159:.2f}', to show only two decimal places instead of the full number.",
+    "mistakes": [
+      "Writing an f-string without the {} braces, so the text is printed literally without evaluating any expression.",
+      "Forgetting the letter f at the start of the string, so {} becomes plain text instead of being interpreted as code."
+    ],
+    "ch": "You have failed=15 and threshold=10. Print a message that includes the expression {failed > threshold} directly inside an f-string.",
+    "starter": "failed = 15\nthreshold = 10\n# Print a message that includes {failed > threshold} inside an f-string\n",
+    "checks": [
+      "Include the comparison inside the f-string"
+    ]
+  },
+  "7": {
+    "title": "Type Conversion (Casting)",
+    "ex": "You can convert values between types using str(), int(), and float().",
+    "im": "Log data usually arrives as text and must be converted to numbers for correct comparisons.",
+    "example": "int('12.5') raises a ValueError because int() doesn't accept text with a decimal point directly — you must go through float() first.",
+    "mistakes": [
+      "Trying to convert text containing non-digit characters straight to int(), which stops the program with an error.",
+      "Forgetting that converting a float to int truncates the decimal part; it does not round."
+    ],
+    "ch": "You have port_str=\"8080\" as text. Convert it to an integer and print the result after adding 1.",
+    "starter": "port_str = \"8080\"\n# Convert the value to an integer and print the result after adding 1\n",
+    "checks": [
+      "Convert port_str with int()",
+      "Call print"
+    ]
+  },
+  "8": {
+    "title": "Comparisons and Logical Operators",
+    "ex": "Comparison operators (==, !=, >, <) and logical operators (and, or, not) are used to build compound conditions.",
+    "im": "Firewall rules often combine several conditions to decide whether a packet is allowed or not.",
+    "example": "and requires both conditions to be true, while or needs only one: port==22 or port==443 is true if either one matches.",
+    "mistakes": [
+      "Using = instead of == in a comparison — one of the most common mistakes, and it causes a syntax error immediately.",
+      "Mixing up and and or when building compound firewall conditions, which completely changes the security decision logic."
+    ],
+    "ch": "You have port=22 and protocol=\"TCP\". Print the result of the compound condition: port==22 and protocol==\"TCP\".",
+    "starter": "port = 22\nprotocol = \"TCP\"\n# Print the result of the compound condition\n",
+    "checks": [
+      "Compare port==22",
+      "Use and",
+      "Call print"
+    ]
+  },
+  "9": {
+    "title": "The if Statement",
+    "ex": "The if statement runs a block of code only when the condition is True.",
+    "im": "The first step in any protection logic is a conditional check, such as: did the number of attempts exceed the allowed limit?",
+    "example": "You can sometimes write the condition and result on one line, like if attempts>3: print('Blocked'), but splitting it into two lines is preferred for readability.",
+    "mistakes": [
+      "Forgetting the colon : at the end of the if line — a very common SyntaxError for beginners.",
+      "Getting the indentation wrong; Python relies on it instead of {} braces to mark where a block starts and ends."
+    ],
+    "ch": "Check whether attempts is greater than 3, and print \"Blocked\" only in that case.",
+    "starter": "attempts = 5\n# Write an if condition that prints \"Blocked\" if attempts > 3\n",
+    "checks": [
+      "Condition attempts>3",
+      "Call print"
+    ]
+  },
+  "10": {
+    "title": "if / elif / else",
+    "ex": "You can chain several conditions using elif, with else as the final default case.",
+    "im": "Classifying the severity of security alerts (low/medium/high) relies directly on this logic.",
+    "example": "You can order several levels: if x>=9: 'Critical' elif x>=7: 'High' elif x>=4: 'Medium' else: 'Low' — Python stops at the first true condition.",
+    "mistakes": [
+      "Writing the conditions in the wrong order (smallest to largest), so execution stops at the first true condition, which is wrong.",
+      "Using separate if statements instead of elif, which makes Python check every condition even after one has already matched."
+    ],
+    "ch": "Classify severity_score as \"High\" if >=8, \"Medium\" if >=4, otherwise \"Low\", and print the result.",
+    "starter": "severity_score = 6\n# Write an if/elif/else chain that prints the right classification\n",
+    "checks": [
+      "First if condition",
+      "elif condition",
+      "else case"
+    ]
+  },
+  "11": {
+    "title": "The while Loop",
+    "ex": "A while loop repeats a block of code as long as its condition is true.",
+    "im": "Used to simulate repeated login attempts until a certain limit is reached.",
+    "example": "Beware of writing while True: without a clear stopping condition (break) inside it — the loop will run forever and freeze the program completely.",
+    "mistakes": [
+      "Forgetting to update the variable that controls the condition (like attempts -= 1), which makes the loop infinite.",
+      "Using while instead of for when the count is known in advance, even though for is clearer and less error-prone here."
+    ],
+    "ch": "Write a while loop that prints each attempt number counting down from attempts=3 to zero.",
+    "starter": "attempts = 3\n# Write a while loop that counts down and prints each attempt number\n",
+    "checks": [
+      "Loop condition",
+      "Decrease the counter",
+      "Print inside the loop"
+    ]
+  },
+  "12": {
+    "title": "The for Loop with range",
+    "ex": "for with range(start, end) repeats a block of code a fixed number of times.",
+    "im": "The basis of any repeated scanning loop over a range of values such as ports or attempts.",
+    "example": "range(0, 10, 2) generates only 0,2,4,6,8 — the optional third argument sets the step between numbers.",
+    "mistakes": [
+      "Thinking range(1,6) includes 6, when it actually stops before reaching it (it goes up to 5 only).",
+      "Using range(5) when you really need range(1,6), so counting starts at zero instead of one."
+    ],
+    "ch": "Print the numbers from 1 to 5 using for and range.",
+    "starter": "# Write a for loop that prints the numbers from 1 to 5\n",
+    "checks": [
+      "for loop with range(1,6)",
+      "Print i"
+    ]
+  },
+  "13": {
+    "title": "break and continue",
+    "ex": "break ends the loop immediately, and continue skips the rest of the code and moves to the next iteration.",
+    "im": "When the first dangerous open port is found during a scan, you can stop scanning right away with break to save time.",
+    "example": "continue is different from break: continue skips only the current item and keeps looping, while break ends the whole loop immediately.",
+    "mistakes": [
+      "Mixing up break and continue, so the scan stops entirely instead of skipping just one item.",
+      "Putting break outside any for/while loop, which causes a syntax error because it only works inside a loop."
+    ],
+    "ch": "Scan the numbers 1 to 10 and print each one, but stop the loop as soon as you reach 7.",
+    "starter": "for i in range(1, 11):\n    print(i)\n    # Stop the loop when i == 7\n",
+    "checks": [
+      "Condition i==7",
+      "Use break"
+    ]
+  },
+  "14": {
+    "title": "Lists",
+    "ex": "A list is an ordered, changeable collection of values, created with square brackets [].",
+    "im": "Lists of suspicious IP addresses or open ports are a core data structure in security tools.",
+    "example": "suspicious_ips[0] gives you the first item, and suspicious_ips[-1] gives you the last item directly without calculating the length by hand.",
+    "mistakes": [
+      "Using + instead of append() to add a single item; + requires wrapping the value in another list instead of adding one element.",
+      "Trying to access an index that doesn't exist in the list, which immediately raises an IndexError."
+    ],
+    "ch": "You have suspicious_ips with 3 addresses. Add a fourth address \"10.0.0.4\" using append(), then print the list.",
+    "starter": "suspicious_ips = [\"10.0.0.1\", \"10.0.0.2\", \"10.0.0.3\"]\n# Add \"10.0.0.4\" using append(), then print the list\n",
+    "checks": [
+      "Use append",
+      "Print the whole list"
+    ]
+  },
+  "15": {
+    "title": "Dictionaries (dict)",
+    "ex": "A dict stores data as key-value pairs {key: value}.",
+    "im": "Dictionaries represent structured data such as a complete security event record (IP, type, time).",
+    "example": "event.get('type', 'Unknown') returns 'Unknown' automatically if the key doesn't exist, instead of stopping with an error.",
+    "mistakes": [
+      "Accessing a missing key directly with event['xyz'], which raises a KeyError instead of using the safe get().",
+      "Mixing up keys and values when printing, especially in large dictionaries."
+    ],
+    "ch": "You have event with the keys ip, type, and time. Print only the value of the type key.",
+    "starter": "event = {\"ip\": \"192.168.1.1\", \"type\": \"Port Scan\", \"time\": \"10:45\"}\n# Print only the value of the type key\n",
+    "checks": [
+      "Access the type key",
+      "Call print"
+    ]
+  },
+  "16": {
+    "title": "Tuples",
+    "ex": "A tuple is like a list but immutable (cannot be changed) after creation, and is created with parentheses ().",
+    "im": "Used to represent fixed data that must not change, such as an (IP, Port) pair in a connection record.",
+    "example": "You cannot modify an item inside a tuple after creating it; trying connection[0] = 'x' raises a TypeError immediately.",
+    "mistakes": [
+      "Trying to change an item in a tuple as if it were a normal list, even though tuples are immutable.",
+      "Forgetting the comma when creating a one-item tuple: (5) is treated as a plain number, while (5,) is the correct form."
+    ],
+    "ch": "Create a tuple named connection containing (\"192.168.1.5\", 443) and print it.",
+    "starter": "# Create a tuple named connection holding an IP and a Port, then print it\n",
+    "checks": [
+      "Create a tuple named connection",
+      "Print connection"
+    ]
+  },
+  "17": {
+    "title": "Sets",
+    "ex": "A set is an unordered collection of unique values (no duplicates), created with set().",
+    "im": "Used to automatically remove duplicate IP addresses from a large list of records.",
+    "example": "You can't access a set item by index like ips[0] because a set is unordered — use lists if you need ordering.",
+    "mistakes": [
+      "Expecting a set to keep insertion order like a list, while in Python it is actually unordered.",
+      "Trying to store a list inside a set directly, which fails because lists are unhashable."
+    ],
+    "ch": "You have ips with duplicates. Convert it to a set to remove the duplicates and print the result.",
+    "starter": "ips = [\"10.0.0.1\", \"10.0.0.2\", \"10.0.0.1\", \"10.0.0.3\"]\n# Convert the list to a set and print it\n",
+    "checks": [
+      "Convert ips to a set",
+      "Print the result"
+    ]
+  },
+  "18": {
+    "title": "List Comprehension",
+    "ex": "A compact way to build a new list from an existing one in a single line: [expr for x in list if cond].",
+    "im": "Used to filter large lists of ports or addresses quickly with short, professional code.",
+    "example": "You can write a more complex condition: [p for p in ports if p>1000 and p!=8080] to filter on more than one condition in a single line.",
+    "mistakes": [
+      "Forgetting the square brackets [] around the comprehension, which turns it into a generator expression with slightly different behavior.",
+      "Writing an if/else with more than one condition in the wrong form inside the comprehension, which causes a syntax error."
+    ],
+    "ch": "You have ports. Create a list open_high that contains only the ports greater than 1000 using a list comprehension.",
+    "starter": "ports = [21, 22, 80, 1433, 3306, 8080]\n# Create open_high with only the ports greater than 1000, then print it\n",
+    "checks": [
+      "Valid list comprehension",
+      "Print the result"
+    ]
+  },
+  "19": {
+    "title": "Functions: def and Parameters",
+    "ex": "A function is defined once with def and can be called many times; it accepts inputs called parameters.",
+    "im": "Professional security tools are built as reusable functions instead of repeating the same code.",
+    "example": "The same function can be called many times with different values: is_valid_port(80) and is_valid_port(99999) without repeating the code at all.",
+    "mistakes": [
+      "Forgetting the parentheses () when defining or calling a function — a very common syntax error.",
+      "Confusing the parameter name inside the function definition with the value actually passed (the argument) at call time."
+    ],
+    "ch": "Define a function is_valid_port(port) that returns True if port is between 0 and 65535, then print its result for 70000.",
+    "starter": "def is_valid_port(port):\n    # Return True if 0 <= port <= 65535\n    pass\n\nprint(is_valid_port(70000))\n",
+    "checks": [
+      "Define the function",
+      "Use return",
+      "Call the function inside print"
+    ]
+  },
+  "20": {
+    "title": "Return Values (return)",
+    "ex": "return sends a value back from the function to be used outside it; without it, the function returns None automatically.",
+    "im": "Security analysis functions must return a clear result so the rest of the system can use it to make decisions.",
+    "example": "A function without an explicit return gives back None automatically, so if you print its result, the word None appears in the terminal with no error message.",
+    "mistakes": [
+      "Using print() inside the function instead of return to output the result, which prevents using the value later in the program.",
+      "Placing code right after return on the same path — it is dead code that will never run."
+    ],
+    "ch": "Edit classify_risk(score) so it returns \"High\" if score>=7, otherwise \"Low\", then print classify_risk(9).",
+    "starter": "def classify_risk(score):\n    # Use return to give back \"High\" or \"Low\"\n    pass\n\nprint(classify_risk(9))\n",
+    "checks": [
+      "Define the function",
+      "Use return",
+      "Print the result"
+    ]
+  },
+  "21": {
+    "title": "Default Arguments",
+    "ex": "A parameter can have a default value that is used if the caller doesn't pass one.",
+    "im": "A scan function can use a default port (like 443) if the user doesn't specify otherwise.",
+    "example": "You can also call scan('10.0.0.1', 8080) to override the default value 443 when you need a different port.",
+    "mistakes": [
+      "Placing a parameter without a default after a parameter that has one, which is a syntax error in Python.",
+      "Thinking the default value changes automatically on each call, when it stays fixed unless a new value is passed explicitly."
+    ],
+    "ch": "Define scan(host, port=443) that prints a scan message, and call it once without passing port.",
+    "starter": "def scan(host, port=443):\n    print(f\"Scanning {host}:{port}\")\n\n# Call the function without passing port\n",
+    "checks": [
+      "Define the function with a default value",
+      "Call scan with a single argument only"
+    ]
+  },
+  "22": {
+    "title": "*args and **kwargs",
+    "ex": "*args collects any number of inputs into a tuple, and **kwargs collects them into a dict with names.",
+    "im": "Used in flexible event-logging functions that accept a variable number of extra details.",
+    "example": "log_event('Login','Failed','10.0.0.1','2026-08-05') works smoothly thanks to *args, regardless of how many values are passed.",
+    "mistakes": [
+      "Expecting *args to give a list, when it is actually an immutable tuple.",
+      "Using *args anywhere but last in the parameter list, which causes a syntax error."
+    ],
+    "ch": "Define log_event(*details) that prints each item in details on its own line, then call it with three values.",
+    "starter": "def log_event(*details):\n    # Print each item in details using a for loop\n    pass\n\nlog_event(\"Login\", \"Failed\", \"10.0.0.1\")\n",
+    "checks": [
+      "Define the function with *args",
+      "Loop over details"
+    ]
+  },
+  "23": {
+    "title": "Recursion",
+    "ex": "A recursive function calls itself to solve a smaller problem step by step until it reaches a base case.",
+    "im": "Some algorithms that trace an attack path across connected systems are built on recursive logic like this.",
+    "example": "Every recursive function needs a base case that stops the calls, otherwise it keeps going until memory runs out (RecursionError).",
+    "mistakes": [
+      "Forgetting the base case (if n<=0), so the function keeps calling itself forever.",
+      "Calling the function with a value that never gets closer to the base case, so the recursion never stops."
+    ],
+    "ch": "Complete the recursive countdown(n): print n then call itself with n-1 until it reaches zero.",
+    "starter": "def countdown(n):\n    if n <= 0:\n        print(\"Done\")\n        return\n    print(n)\n    # Call the function itself with n-1\n\ncountdown(3)\n",
+    "checks": [
+      "Define the function",
+      "Recursive call with n-1"
+    ]
+  },
+  "24": {
+    "title": "Lambda Functions",
+    "ex": "A lambda is a small unnamed function written on one line: lambda args: expression.",
+    "im": "Often used as a quick sorting key, such as ordering security alerts by severity.",
+    "example": "You can use lambda directly inside sorted() without storing it in a variable: sorted(alerts, key=lambda a: a['severity']).",
+    "mistakes": [
+      "Trying to write more than one line inside a lambda; it is designed for a single expression and is not a full replacement for def.",
+      "Using return inside a lambda, which is a syntax error because it returns the value automatically without the return keyword."
+    ],
+    "ch": "Write a lambda named square that computes the square of a number, then print square(5).",
+    "starter": "# Define a lambda named square that computes the square of a number\n\nprint(square(5))\n",
+    "checks": [
+      "Define a lambda",
+      "Call square inside print"
+    ]
+  },
+  "25": {
+    "title": "map and filter",
+    "ex": "map() applies a function to every item in a list, and filter() keeps only the items that satisfy a condition.",
+    "im": "Used to process huge lists of network records quickly without explicit loops.",
+    "example": "list(map(lambda p: p+1000, ports)) returns a new list after adding 1000 to each port, without changing the original list.",
+    "mistakes": [
+      "Forgetting to wrap filter()/map() in list() when printing, so you see something like a filter object instead of the actual values.",
+      "Thinking filter() modifies the original list directly, when it creates a separate new result."
+    ],
+    "ch": "You have ports. Use filter with lambda to keep only the ports greater than 1024, then print the list after list().",
+    "starter": "ports = [21, 22, 2048, 80, 8080]\n# Use filter with lambda to keep ports > 1024\n",
+    "checks": [
+      "Use filter",
+      "Use lambda",
+      "Print the result"
+    ]
+  },
+  "26": {
+    "title": "Error Handling: try/except",
+    "ex": "try/except lets you handle errors instead of the whole program stopping when a problem occurs.",
+    "im": "Security tools must not stop on unexpected data in logs; they should handle it safely.",
+    "example": "You can catch more than one error type together: except (ValueError, TypeError): to handle several cases with the same code.",
+    "mistakes": [
+      "Writing a bare except: without specifying the error type, which also hides real, unexpected programming bugs.",
+      "Putting the code that might fail outside try, so the error isn't caught at all when it happens."
+    ],
+    "ch": "You have port_str=\"abc\" (a non-numeric value). Try converting it to a number inside try, and print \"Invalid port\" inside except.",
+    "starter": "port_str = \"abc\"\n# Use try/except to convert the value and handle the error\n",
+    "checks": [
+      "Use try",
+      "Use except",
+      "Attempt to convert port_str"
+    ]
+  },
+  "27": {
+    "title": "Custom Exceptions",
+    "ex": "You can create a custom exception by inheriting from Exception to represent an error specific to your program's logic.",
+    "im": "Professional security tools create custom errors such as InvalidIPError to tell them apart from generic errors.",
+    "example": "You can attach extra data to a custom exception through its own __init__, such as storing the IP address that caused the problem.",
+    "mistakes": [
+      "Forgetting that a custom exception must inherit from Exception, which stops it from working correctly with try/except.",
+      "Using raise without an explanatory message, which makes it hard for anyone else to understand the cause of the error later."
+    ],
+    "ch": "Define a class InvalidIPError that inherits from Exception, and use it with raise if ip is empty.",
+    "starter": "class InvalidIPError(Exception):\n    pass\n\nip = \"\"\n# Raise InvalidIPError if ip is empty using raise\n",
+    "checks": [
+      "Define the custom exception",
+      "Raise the exception"
+    ]
+  },
+  "28": {
+    "title": "Reading Files",
+    "ex": "You can read a file's content using open(filename, \"r\") with with, so it closes automatically.",
+    "im": "Security logs (log files) are usually stored as text files that must be read and analyzed in code.",
+    "example": "Using with open('log.txt') as f: guarantees the file is closed automatically even if an error happens while reading.",
+    "mistakes": [
+      "Forgetting to close the file after opening it (without with), which can leak system resources in long-running programs.",
+      "Assuming the file always exists without handling the possible FileNotFoundError exception."
+    ],
+    "ch": "You have file_content, which represents the content of a log file (simulated). Print its number of lines using split(\"\\n\") and len().",
+    "starter": "file_content = \"Login OK\\nLogin Failed\\nLogin Failed\"\n# Print the number of lines in file_content\n",
+    "checks": [
+      "Split the text by lines",
+      "Use len",
+      "Call print"
+    ]
+  },
+  "29": {
+    "title": "Writing Files",
+    "ex": "You can write to a file using open(filename, \"w\") and then file.write(text).",
+    "im": "Recording security events in a permanent file lets you review them later during digital forensic investigations.",
+    "example": "The 'a' (append) mode adds new text at the end of the file without deleting the old content, unlike 'w', which replaces the whole file.",
+    "mistakes": [
+      "Using 'w' mode by mistake instead of 'a', which erases the old log content completely on every run.",
+      "Forgetting to convert numbers to text with str() before writing, because write() only accepts strings."
+    ],
+    "ch": "You have report as text. Print a message confirming it will be written to report.txt, including the content of report.",
+    "starter": "report = \"Scan complete: 0 threats found\"\n# Print a message confirming the write, including report\n",
+    "checks": [
+      "Use an f-string",
+      "Include the report variable"
+    ]
+  },
+  "30": {
+    "title": "Modules and import",
+    "ex": "import lets you use code from other files or libraries inside your current program.",
+    "im": "Every professional cybersecurity tool relies on ready-made libraries instead of rewriting everything from scratch.",
+    "example": "import math as m lets you use a short name like m.sqrt() instead of writing math.sqrt() in full every time.",
+    "mistakes": [
+      "Trying to import a library that isn't installed in the environment, which raises a ModuleNotFoundError.",
+      "Importing a whole library when you only need one function from it, which slows loading slightly in large projects."
+    ],
+    "ch": "Import math and use math.sqrt() to compute the square root of the number of attempts, attempts=169.",
+    "starter": "attempts = 169\n# Import the math library and compute the square root of attempts\n",
+    "checks": [
+      "Import math",
+      "Use math.sqrt",
+      "Call print"
+    ]
+  },
+  "31": {
+    "title": "Classes and Objects",
+    "ex": "A class is a template for creating objects that carry shared data and behavior.",
+    "im": "Large security systems model each device or user as an object with specific properties and permissions.",
+    "example": "You can create several objects from the same class: router = Device() and firewall = Device() — each object is completely independent of the other.",
+    "mistakes": [
+      "Mixing up the class name (Device) with the name of the object created from it (d); they are two completely different things.",
+      "Forgetting the parentheses () when creating the object: Device instead of Device() doesn't actually create an object."
+    ],
+    "ch": "Define an empty class Device, then create an object named firewall from it and print its type using type().",
+    "starter": "class Device:\n    pass\n\n# Create an object named firewall from Device and print its type\n",
+    "checks": [
+      "Define the class",
+      "Create the object",
+      "Print the type"
+    ]
+  },
+  "32": {
+    "title": "The Constructor __init__",
+    "ex": "The __init__ method is called automatically when a new object is created, to set up its initial data.",
+    "im": "Every device in a protection system needs initial data, such as its address, when it is registered in the system.",
+    "example": "self.ip = ip specifically stores the value inside the object itself, while ip alone is a temporary variable that disappears when the function ends.",
+    "mistakes": [
+      "Forgetting to write self as the first parameter of __init__, which causes an error when creating any object from the class.",
+      "Mixing up self.ip (the object's permanent attribute) and ip (the temporary variable passed to the function only)."
+    ],
+    "ch": "Add __init__ to the class Device that accepts ip and stores it in self.ip, then create an object and print d.ip.",
+    "starter": "class Device:\n    def __init__(self, ip):\n        # Store ip in self.ip\n        pass\n\nd = Device(\"192.168.1.10\")\nprint(d.ip)\n",
+    "checks": [
+      "Define __init__",
+      "Store the value in self.ip"
+    ]
+  },
+  "33": {
+    "title": "Methods Inside a Class",
+    "ex": "Functions defined inside a class are called methods, and they work on the object's data through self.",
+    "im": "A Device object can contain a method that checks its own security status.",
+    "example": "Any method can use other methods of the same class through self, such as self.is_secure() inside another method of the same object.",
+    "mistakes": [
+      "Forgetting self as the first parameter in any method definition inside the class, which causes an error when it is called.",
+      "Trying to call a method without parentheses: d.is_secure instead of d.is_secure() doesn't actually run the function."
+    ],
+    "ch": "Add a method named is_secure to the class Device that returns True if self.ip starts with \"10.\", then print the result.",
+    "starter": "class Device:\n    def __init__(self, ip):\n        self.ip = ip\n    def is_secure(self):\n        # Return True if self.ip starts with \"10.\"\n        pass\n\nd = Device(\"10.0.0.5\")\nprint(d.is_secure())\n",
+    "checks": [
+      "Define is_secure",
+      "Use startswith",
+      "Use return"
+    ]
+  },
+  "34": {
+    "title": "Inheritance",
+    "ex": "Inheritance lets a child class use the attributes and functions of a parent class without rewriting them.",
+    "im": "You can build a Firewall class that inherits all of Device's general properties and adds its own security behavior.",
+    "example": "A child class can also add a new method that exists only in it and not in the parent class, such as block() in Firewall.",
+    "mistakes": [
+      "Forgetting to put the parent class name in parentheses: class Firewall: instead of class Firewall(Device): loses all inheritance.",
+      "Thinking the child class must rewrite all the parent's attributes, when inheritance gives them to it automatically."
+    ],
+    "ch": "Create a class Firewall that inherits from Device, and add a method named block that prints \"Blocking traffic\".",
+    "starter": "class Device:\n    def __init__(self, ip):\n        self.ip = ip\n\nclass Firewall(Device):\n    # Add a method named block that prints \"Blocking traffic\"\n    pass\n\nf = Firewall(\"10.0.0.1\")\nf.block()\n",
+    "checks": [
+      "Firewall inherits from Device",
+      "Define block"
+    ]
+  },
+  "35": {
+    "title": "Encapsulation",
+    "ex": "Encapsulation is applied by putting a double underscore __ before an attribute name to prevent direct access to it.",
+    "im": "Passwords and sensitive credentials must be protected inside the object, preventing casual access to them.",
+    "example": "Trying to access a.__password directly from outside the class raises an AttributeError, which is exactly the goal of encapsulation.",
+    "mistakes": [
+      "Using only a single underscore _password instead of a double __password; that is just a convention, not real protection.",
+      "Trying to access the private attribute directly from outside the class, expecting it to work like a normal attribute."
+    ],
+    "ch": "Store the password in self.__password, and add a method named check that compares it with a passed value.",
+    "starter": "class Account:\n    def __init__(self, password):\n        self.__password = password\n    def check(self, value):\n        # Compare value with self.__password and return the result\n        pass\n\na = Account(\"Secret123\")\nprint(a.check(\"wrong\"))\n",
+    "checks": [
+      "Use self.__password",
+      "Define check",
+      "Use return"
+    ]
+  },
+  "36": {
+    "title": "Polymorphism",
+    "ex": "Polymorphism lets different classes define the same function name with different behavior in each.",
+    "im": "Security systems may contain different devices, each with an alert() function that behaves differently depending on its type.",
+    "example": "You can add any number of classes to the devices list as long as each has a method named alert, and the same loop works for all of them.",
+    "mistakes": [
+      "Writing a slightly different method name in each class (like Alert instead of alert), which completely breaks polymorphism.",
+      "Expecting the loop to know the object's type in advance, when the whole idea is that it doesn't need to know it at all."
+    ],
+    "ch": "Define two classes, Router and Firewall, each with an alert() method with a different message, then call them in a for loop.",
+    "starter": "class Router:\n    def alert(self):\n        print(\"Router: traffic spike detected\")\n\nclass Firewall:\n    # Add an alert() method that prints a Firewall-specific message\n    pass\n\ndevices = [Router(), Firewall()]\nfor d in devices:\n    d.alert()\n",
+    "checks": [
+      "Define alert in Firewall",
+      "Loop over devices"
+    ]
+  },
+  "37": {
+    "title": "Special Method __str__",
+    "ex": "The __str__ method defines how an object looks when you print it directly with print().",
+    "im": "Printing a security alert object in a readable, formatted way helps the team understand the incident quickly.",
+    "example": "Without __str__, printing the object directly shows something unreadable like <__main__.Alert object> instead of a clear message.",
+    "mistakes": [
+      "Forgetting return inside __str__, so the function returns None instead of the required text.",
+      "Mixing up __str__ (which shows the whole object as text) with printing just a single attribute of the object."
+    ],
+    "ch": "Add __str__ to the class Alert that returns f\"[ALERT] {self.message}\", then print the object directly.",
+    "starter": "class Alert:\n    def __init__(self, message):\n        self.message = message\n    # Add __str__ that returns f\"[ALERT] {self.message}\"\n\na = Alert(\"Malware detected\")\nprint(a)\n",
+    "checks": [
+      "Define __str__",
+      "Return a formatted string"
+    ]
+  },
+  "38": {
+    "title": "@staticmethod",
+    "ex": "@staticmethod defines a function that belongs to the class without needing an object or access to self.",
+    "im": "General helper functions, such as validating the format of an IP address, don't need the data of a specific object.",
+    "example": "You can call IPTool.is_valid_ip() directly from the class name without creating any object first, which is the key difference from a regular method.",
+    "mistakes": [
+      "Adding self as the first parameter of a @staticmethod even though it doesn't need it at all.",
+      "Forgetting @staticmethod itself, which makes Python expect self as the first parameter and causes an error when calling from the class directly."
+    ],
+    "ch": "Add a @staticmethod named is_valid_ip to the class IPTool that checks the number of dots in ip equals 3.",
+    "starter": "class IPTool:\n    @staticmethod\n    def is_valid_ip(ip):\n        # Return True if the number of dots in ip equals 3\n        pass\n\nprint(IPTool.is_valid_ip(\"192.168.1.1\"))\n",
+    "checks": [
+      "Use @staticmethod",
+      "Count the dots in ip"
+    ]
+  },
+  "39": {
+    "title": "Organizing a Project with Modules",
+    "ex": "Splitting code into separate functions or modules keeps a project organized and easy to maintain.",
+    "im": "Professional security tools are split into separate modules: one for scanning and one for reports.",
+    "example": "In real projects these functions are split into separate files (modules) and then brought in with import instead of putting everything in one file.",
+    "mistakes": [
+      "Calling a function before defining it, which raises a NameError because Python runs code in order from top to bottom.",
+      "Mixing more than one responsibility inside a single large function instead of splitting it into smaller, clear functions."
+    ],
+    "ch": "You have scan_module() and report_module(). Call them in the correct order to simulate the flow of an organized program.",
+    "starter": "def scan_module():\n    print(\"Scanning...\")\n\ndef report_module():\n    print(\"Generating report...\")\n\n# Call the two functions in the correct order\n",
+    "checks": [
+      "Call scan_module",
+      "Call report_module"
+    ]
+  },
+  "40": {
+    "title": "Testing Code with assert",
+    "ex": "The assert statement checks that a condition is true, and stops the program with a clear error if it is false.",
+    "im": "Before releasing a security tool, every function must be tested to make sure it works correctly and has no logic flaws.",
+    "example": "After all the assert statements pass, it's good to add print('All tests passed ✅') to confirm it visually in the terminal.",
+    "mistakes": [
+      "Thinking assert prints something automatically on success, when it is completely silent and shows output only on failure.",
+      "Using assert in final (production) code instead of only for testing, even though it can be disabled in some run configurations."
+    ],
+    "ch": "Write an assert that checks classify(5) returns \"Low\" without raising any error.",
+    "starter": "def classify(score):\n    return \"Low\" if score < 7 else \"High\"\n\n# Write an assert to check that classify(5) == \"Low\"\n",
+    "checks": [
+      "A valid assert statement"
+    ]
+  },
+  "41": {
+    "title": "The os Library",
+    "ex": "The os library provides tools for working with the operating system, such as paths and files.",
+    "im": "Security tools need to check for sensitive files or suspicious system paths.",
+    "example": "os.getcwd() (if used) returns the current path the program is running from, very useful when dealing with relative paths.",
+    "mistakes": [
+      "Assuming a path looks the same on every operating system: Windows uses \\ while Linux uses /.",
+      "Not checking that the file exists before trying to open it directly, which can crash the program."
+    ],
+    "ch": "Import os and use os.path.exists() to check whether the path \"/etc/passwd\" exists, and print the result.",
+    "starter": "import os\npath = \"/etc/passwd\"\n# Use os.path.exists(path) and print the result\n",
+    "checks": [
+      "Import os",
+      "Use os.path.exists"
+    ]
+  },
+  "42": {
+    "title": "The sys Library and argv",
+    "ex": "The sys library gives access to system values such as sys.argv, which holds the arguments passed when the program starts.",
+    "im": "Command-line security tools such as network scanners rely on sys.argv to get the target, like an IP address.",
+    "example": "sys.argv[0] is always the file name itself, while sys.argv[1] is the first real argument passed from the command line.",
+    "mistakes": [
+      "Forgetting that sys.argv[0] is the program's own name, not the first actual argument the user entered.",
+      "Not checking the length of sys.argv before accessing a specific item, which raises an IndexError if not enough arguments were passed."
+    ],
+    "ch": "Import sys and print a message showing how sys.argv is used (simulated).",
+    "starter": "import sys\n# Print a message showing how sys.argv is used\n",
+    "checks": [
+      "Import sys",
+      "Use sys.argv"
+    ]
+  },
+  "43": {
+    "title": "The datetime Library",
+    "ex": "The datetime library handles dates and times, and datetime.now() returns the current time.",
+    "im": "Every security event must be recorded with an accurate timestamp to know the order of events during an investigation.",
+    "example": "You can also format a date in a custom way with strftime('%Y-%m-%d') to show only the date without the exact time.",
+    "mistakes": [
+      "Mixing up datetime.datetime.now() and datetime.now() directly (importing the whole module requires the full path).",
+      "Storing time as plain text (str) instead of a datetime object, which makes comparing times harder later."
+    ],
+    "ch": "Import datetime and print the current time using datetime.datetime.now().",
+    "starter": "import datetime\n# Print the current time\n",
+    "checks": [
+      "Import datetime",
+      "Use datetime.now()"
+    ]
+  },
+  "44": {
+    "title": "The random Library",
+    "ex": "The random library generates random values, such as random.randint(a,b) for a random integer between a and b.",
+    "im": "Used to generate temporary security tokens or to simulate test data for protection tools.",
+    "example": "random.choice(['low','medium','high']) picks a random item from a list, useful for simulating varied test data.",
+    "mistakes": [
+      "Thinking random.randint(a,b) doesn't include the number b, when it actually does (unlike range).",
+      "Using random values where repeatable, testable results are needed, without fixing a known seed."
+    ],
+    "ch": "Import random and print a random number between 1000 and 9999 that represents a verification code (OTP).",
+    "starter": "import random\n# Print a random number between 1000 and 9999\n",
+    "checks": [
+      "Import random",
+      "Use randint with the correct range"
+    ]
+  },
+  "45": {
+    "title": "The re Library Basics",
+    "ex": "The re library handles regular expressions (Regex) for matching patterns inside text.",
+    "im": "Regular expressions are the core tool for hunting suspicious patterns inside huge amounts of logs.",
+    "example": "re.search() returns only the first match and stops, while re.findall() collects every match found in the whole text.",
+    "mistakes": [
+      "Forgetting the letter r before the pattern string (a raw string), which can misread special sequences like \\d.",
+      "Assuming re.search() returns text directly, when it returns a Match object that needs special handling."
+    ],
+    "ch": "Import re and use re.search() to check whether the word \"Failed\" appears in log_line.",
+    "starter": "import re\nlog_line = \"10:45 Failed login from 10.0.0.5\"\n# Use re.search to check whether \"Failed\" is present\n",
+    "checks": [
+      "Import re",
+      "Use re.search"
+    ]
+  },
+  "46": {
+    "title": "Parsing Logs with re",
+    "ex": "You can use ready-made patterns like \\d+ to match digits and extract specific data from text.",
+    "im": "Extracting numbers such as an error code or the number of attempts from a text log line makes security automation easier.",
+    "example": "\\d{3} matches exactly 3 consecutive digits, while \\d+ matches one or more digits with no upper limit.",
+    "mistakes": [
+      "Using \\d instead of \\d+, which matches only one digit instead of the whole multi-digit number.",
+      "Forgetting to handle the case where nothing matches at all; findall returns an empty list, not an error."
+    ],
+    "ch": "Use re.findall(r\"\\d+\", log_line) to extract all the numbers from log_line and print them.",
+    "starter": "import re\nlog_line = \"User ID 4521 failed 3 times\"\n# Extract all numbers from log_line using re.findall\n",
+    "checks": [
+      "Use re.findall with the correct pattern"
+    ]
+  },
+  "47": {
+    "title": "Working with JSON",
+    "ex": "The json library converts between JSON text and Python dictionaries using json.loads() and json.dumps().",
+    "im": "Many SIEM systems and security APIs exchange data in JSON format.",
+    "example": "json.dumps() does exactly the opposite of loads(): it turns a Python dictionary into JSON text ready to send or store.",
+    "mistakes": [
+      "Mixing up a Python dictionary and JSON text; they look similar but are different types before and after loads().",
+      "Trying to parse JSON text with invalid syntax, which raises a JSONDecodeError."
+    ],
+    "ch": "Convert json_text into a dictionary using json.loads(), then print the value of the key \"ip\".",
+    "starter": "import json\njson_text = '{\"ip\": \"10.0.0.9\", \"status\": \"blocked\"}'\n# Convert json_text to a dictionary and print the value of \"ip\"\n",
+    "checks": [
+      "Import json",
+      "Use json.loads",
+      "Access the ip key"
+    ]
+  },
+  "48": {
+    "title": "The requests Library Concept",
+    "ex": "The requests library is used to send HTTP requests, and response.status_code shows the result of the request (200 means success).",
+    "im": "Security website scanners check response codes to know whether a site is up or blocked.",
+    "example": "Common codes: 200 success, 404 not found, 500 server error — knowing them helps you quickly diagnose the state of any service.",
+    "mistakes": [
+      "Assuming every request will always succeed without handling the possibility that the network connection fails.",
+      "Mixing up code 200 (success) and code 401/403 (permission denied), both of which are very common in security testing."
+    ],
+    "ch": "You have status_code=200 (simulated). Print \"OK\" if the value is 200, otherwise \"Error\".",
+    "starter": "status_code = 200\n# Write an if/else that prints \"OK\" or \"Error\" depending on status_code\n",
+    "checks": [
+      "Condition status_code==200",
+      "else case"
+    ]
+  },
+  "49": {
+    "title": "Threading Concept",
+    "ex": "Threading lets you run several tasks at roughly the same time instead of slow one-after-another execution.",
+    "im": "Scanning several devices on a network at the same time is much faster than scanning them one by one.",
+    "example": "Without threading, scanning 10 devices takes the accumulated time of each device in turn; with threading they can be scanned almost simultaneously.",
+    "mistakes": [
+      "Forgetting to call .start() after creating the Thread, so the task never runs at all.",
+      "Accessing the same shared data from several Threads without protection, which can lead to unexpected results."
+    ],
+    "ch": "Import threading, create a Thread that runs scan_target, and then start it using start().",
+    "starter": "import threading\n\ndef scan_target():\n    print(\"Scanning target...\")\n\n# Create a Thread that runs scan_target and start it\n",
+    "checks": [
+      "Import threading",
+      "Create a Thread",
+      "Call start()"
+    ]
+  },
+  "50": {
+    "title": "The socket Library Concept",
+    "ex": "The socket library is the foundation on which all network communication programs in Python are built.",
+    "im": "Understanding socket is essential to understand how devices communicate over a network, and it is the basis of professional network scanning tools.",
+    "example": "Knowing the current hostname is useful when writing automatic security reports that identify the source of a scan precisely.",
+    "mistakes": [
+      "Mixing up the hostname with the device's actual IP address; they are not always the same thing.",
+      "Assuming socket always needs a real internet connection, when some of its functions work entirely locally."
+    ],
+    "ch": "Import socket and print the current host's name using socket.gethostname().",
+    "starter": "import socket\n# Print the current host's name\n",
+    "checks": [
+      "Import socket",
+      "Use gethostname"
+    ]
+  },
+  "51": {
+    "title": "The hashlib Library - SHA256",
+    "ex": "The hashlib library provides hash functions such as sha256, which turn any text into a fixed-length digital fingerprint.",
+    "im": "Hash functions are used to verify file integrity and to store passwords safely without saving them as plain text.",
+    "example": "Any tiny change in the text, even a single character, produces a completely different SHA-256 fingerprint — that is what makes it reliable for detecting any modification.",
+    "mistakes": [
+      "Forgetting .encode() before passing the text to sha256(), because it requires bytes, not a str directly.",
+      "Believing a hash can be \"decrypted\" to recover the original text, when it is one-way only and cannot be reversed."
+    ],
+    "ch": "Import hashlib and compute the SHA-256 fingerprint of the text in data using sha256(...).hexdigest(), then print it.",
+    "starter": "import hashlib\n\ndata = \"CyberSecurity\"\n# Compute the hash here and print it using hashlib.sha256(...).hexdigest()\n",
+    "checks": [
+      "Import hashlib",
+      "Use sha256",
+      "Encode the text",
+      "Get the hex string of the hash"
+    ]
+  },
+  "52": {
+    "title": "Verifying File Integrity",
+    "ex": "Comparing a file's hash before and after transfer reveals any modification or tampering that happened to it.",
+    "im": "Used to make sure an executable file or update has not been tampered with by an attacker.",
+    "example": "In real systems these hashes are computed automatically after every download or file transfer, and compared before allowing the file to run.",
+    "mistakes": [
+      "Comparing hashes with the wrong letter-case handling, when a real hash is fully sensitive to every character, lowercase or uppercase.",
+      "Settling for comparing only the file size instead of the full hash, which doesn't reveal subtle modifications."
+    ],
+    "ch": "You have hash1 and hash2. Compare them and print \"Integrity OK\" if they are equal, otherwise \"File Modified!\".",
+    "starter": "hash1 = \"a1b2c3\"\nhash2 = \"a1b2c3\"\n# Compare the two values and print the appropriate result\n",
+    "checks": [
+      "Compare hash1 and hash2",
+      "else case"
+    ]
+  },
+  "53": {
+    "title": "Caesar Cipher - Encryption",
+    "ex": "The Caesar cipher shifts every letter by a fixed amount shift within the alphabet using ord() and chr().",
+    "im": "The Caesar cipher is an educational entry point to understanding modern encryption algorithms (like AES and RSA) that protect sensitive data.",
+    "example": "Changing shift to 13 gives the famous ROT13 algorithm, a special case of the Caesar cipher that is still used to obscure simple text.",
+    "mistakes": [
+      "Forgetting the % 26 operation, so ASCII values fall outside the English letters when you reach the end of the alphabet.",
+      "Applying the formula to lowercase letters as if they were uppercase, when 65 is the code of uppercase A only."
+    ],
+    "ch": "Complete caesar_encrypt(text, shift) with the formula: chr((ord(char) - 65 + shift) % 26 + 65)",
+    "starter": "def caesar_encrypt(text, shift):\n    result = \"\"\n    for char in text:\n        # Complete the encryption logic here using ord() and chr()\n        result += char\n    return result\n\nprint(caesar_encrypt(\"HELLO\", 3))\n",
+    "checks": [
+      "Use ord()",
+      "Use chr",
+      "The % 26 operation",
+      "Add shift",
+      "Return result"
+    ]
+  },
+  "54": {
+    "title": "Caesar Cipher - Decryption",
+    "ex": "Decryption is the reverse of the shifting process: subtract shift instead of adding it in the same formula.",
+    "im": "Understanding how decryption works helps security analysts break simple classical ciphers for learning purposes.",
+    "example": "Decrypting text encrypted with shift=3 requires exactly the same shift=3 — any wrong key produces random, unreadable text.",
+    "mistakes": [
+      "Using + instead of - when decrypting, which increases the shift instead of reversing it, producing more-scrambled text, not decrypted text.",
+      "Using a different shift value from the one originally used in encryption, so the original text can never be recovered."
+    ],
+    "ch": "Complete caesar_decrypt(text, shift) with the formula: chr((ord(char) - 65 - shift) % 26 + 65)",
+    "starter": "def caesar_decrypt(text, shift):\n    result = \"\"\n    for char in text:\n        # Complete the decryption logic here (subtract shift instead of adding it)\n        result += char\n    return result\n\nprint(caesar_decrypt(\"KHOOR\", 3))\n",
+    "checks": [
+      "Use ord()",
+      "Use chr",
+      "The % 26 operation",
+      "Subtract shift",
+      "Return result"
+    ]
+  },
+  "55": {
+    "title": "Simple XOR Encryption",
+    "ex": "The XOR (^) operation reverses itself: encrypting text twice with the same key returns it to the original.",
+    "im": "XOR is the foundation of many advanced modern encryption algorithms, despite being very simple on its own.",
+    "example": "Apply the same function again to the result with the same key key=5 and you get the original text HI back — that is XOR's unique property.",
+    "mistakes": [
+      "Expecting the XOR result to always be a printable character, when it can be an invisible symbol in some cases.",
+      "Using a very short key (a single number) in real applications, which makes the encryption easy to break."
+    ],
+    "ch": "Complete xor_encrypt(text, key) by applying XOR between ord(char) and key for each character, and add the result to result.",
+    "starter": "def xor_encrypt(text, key):\n    result = []\n    for char in text:\n        # Apply XOR between ord(char) and key and add the result to result\n        pass\n    return result\n\nprint(xor_encrypt(\"HI\", 5))\n",
+    "checks": [
+      "The correct XOR operation",
+      "Add the result to the list",
+      "Return result"
+    ]
+  },
+  "56": {
+    "title": "Base64 Encoding",
+    "ex": "Base64 is an encoding (not real encryption) that turns data into a text form safe for transport, and it can be easily reversed.",
+    "im": "Often used to encode configuration data, but it provides no real protection and must not be relied on as encryption.",
+    "example": "Notice that base64 text sometimes ends with an = sign — it is padding to fix the length and is not part of the data.",
+    "mistakes": [
+      "Believing Base64 gives real security protection, when it is only an encoding that anyone can reverse instantly without a key.",
+      "Forgetting .encode() before encoding, because b64encode requires bytes, not a str directly."
+    ],
+    "ch": "Import base64 and encode data using base64.b64encode() after converting it to bytes with .encode(), then print the result.",
+    "starter": "import base64\ndata = \"SecretConfig\"\n# Encode data using base64.b64encode after .encode()\n",
+    "checks": [
+      "Import base64",
+      "Use b64encode",
+      "Encode the text to bytes"
+    ]
+  },
+  "57": {
+    "title": "Checking Password Strength with regex",
+    "ex": "You can use re to check several conditions together, such as whether a password contains a digit.",
+    "im": "Automated password-strength checks stop users from choosing weak passwords that are easy to crack.",
+    "example": "You can combine several patterns: re.search(r'[A-Z]', pw) to check for an uppercase letter, and re.search(r'[!@#$]', pw) for a special character.",
+    "mistakes": [
+      "Forgetting the letter r before the regex pattern, which can change the meaning of \\d into a plain letter d instead of a special sequence.",
+      "Settling for just one condition to judge strength, when a strong password needs multiple criteria together."
+    ],
+    "ch": "Use re.search(r\"\\d\", password) to check that password contains at least one digit.",
+    "starter": "import re\npassword = \"Secure123\"\n# Check for a digit in password using re.search\n",
+    "checks": [
+      "Use re.search on password"
+    ]
+  },
+  "58": {
+    "title": "Common Passwords List",
+    "ex": "Common-word lists contain easily guessed passwords that should be rejected immediately at sign-up.",
+    "im": "Checking a password blacklist is a first line of defense before letting a user create an account.",
+    "example": "In real systems these lists contain thousands of passwords leaked from previous breaches, and are updated continuously.",
+    "mistakes": [
+      "Checking the list with the wrong letter-case handling, so Password and password may be treated as different even though they are the same weak word.",
+      "Relying only on a very short list, when commonly used weak passwords number in the thousands."
+    ],
+    "ch": "You have common_passwords and password=\"123456\". Print \"Weak - Common Password!\" if it is in the list.",
+    "starter": "common_passwords = [\"123456\", \"password\", \"qwerty\"]\npassword = \"123456\"\n# Check whether password is in common_passwords and print an appropriate warning\n",
+    "checks": [
+      "Check that password is in the list"
+    ]
+  },
+  "59": {
+    "title": "Simulating Firewall Rules",
+    "ex": "Firewall rules decide which ports or addresses are allowed through and which are rejected.",
+    "im": "Building simple filtering logic is the core of how any real firewall works, however complex it gets.",
+    "example": "In real systems the source IP addresses are also checked alongside the port, not the port alone, to build a more accurate allow/deny decision.",
+    "mistakes": [
+      "Forgetting that rule order matters in real firewalls — the first matching rule is usually applied first.",
+      "Relying on a very small allow-list without updating it regularly as the network's needs change."
+    ],
+    "ch": "You have allowed_ports. Check each port in incoming_ports and print \"Allowed\" or \"Blocked\" for each one.",
+    "starter": "allowed_ports = [80, 443]\nincoming_ports = [22, 80, 3389, 443]\n# Check each port in incoming_ports and print Allowed or Blocked\n",
+    "checks": [
+      "Loop over incoming_ports",
+      "Check allowed_ports"
+    ]
+  },
+  "60": {
+    "title": "Log Analysis - Counting Failed Attempts",
+    "ex": "Counting how often a certain word appears in a long text log helps measure the size of an attack.",
+    "im": "The number of failed login attempts in a short period is a strong sign of a possible Brute Force attack.",
+    "example": "You can also compute the percentage of failed attempts: (count/len(logs))*100 to understand the severity of the problem more precisely.",
+    "mistakes": [
+      "Case sensitivity in the search (Failed vs failed) can miss results that actually match in a slightly different form.",
+      "Settling for the total count without looking at the timing of the attempts, which is what separates a real attack from ordinary errors."
+    ],
+    "ch": "You have logs. Count how many lines contain the word \"Failed\" and print the count.",
+    "starter": "logs = [\"Login OK\", \"Login Failed\", \"Login Failed\", \"Login OK\", \"Login Failed\"]\n# Count the lines that contain \"Failed\" and print the count\n",
+    "checks": [
+      "Check that Failed is in the line",
+      "Print the count"
+    ]
+  },
+  "61": {
+    "title": "Extracting IP Addresses with regex",
+    "ex": "A regex pattern like \\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3} matches the standard IPv4 address format.",
+    "im": "Automatically extracting every IP address from a huge log file is a basic step in any security incident analysis.",
+    "example": "This pattern doesn't validate the numbers mathematically (999.999.999.999 may match in form even though it isn't actually a valid IP).",
+    "mistakes": [
+      "Forgetting the escaped dots (\\.) in the pattern, so the dot is interpreted as the \"any character\" symbol instead of a literal dot.",
+      "Thinking this pattern validates a complete IP (each part between 0-255), when it only matches the general shape."
+    ],
+    "ch": "Use re.findall with the correct pattern to extract all IP addresses from log_text and print them.",
+    "starter": "import re\nlog_text = \"Connection from 192.168.1.5 and 10.0.0.9 was blocked\"\n# Extract all IP addresses using re.findall\n",
+    "checks": [
+      "Use the correct IP address pattern"
+    ]
+  },
+  "62": {
+    "title": "Detecting Phishing Links",
+    "ex": "Phishing links often contain suspicious words or fake domains that imitate well-known sites.",
+    "im": "Initial automatic detection of suspicious links protects users before they click them.",
+    "example": "Real phishing sites often add many words in the domain itself (like bank-secure-verify-login) to look more trustworthy.",
+    "mistakes": [
+      "Relying on only a few keywords, even though attackers constantly change the wording to avoid detection.",
+      "Judging a link by its outward appearance only, without actually verifying the real domain."
+    ],
+    "ch": "Check whether url contains both \"login\" and \"verify\" (a common phishing indicator) and print a warning.",
+    "starter": "url = \"http://secure-login-verify-account.com\"\n# Check for both \"login\" and \"verify\" in url\n",
+    "checks": [
+      "Check for login",
+      "Use and",
+      "Check for verify"
+    ]
+  },
+  "63": {
+    "title": "IP Blacklist",
+    "ex": "A blacklist contains addresses known to be malicious, and any connection from them is rejected immediately.",
+    "im": "Checking the blacklist is the fastest way to reject connections known to be dangerous without complex analysis.",
+    "example": "In real systems, blacklists are updated automatically from global threat sources daily, not just by hand.",
+    "mistakes": [
+      "Relying on a static blacklist without updating it, while attackers' addresses change constantly.",
+      "Forgetting that a blacklist alone is not enough for security, and must be combined with other layers of protection."
+    ],
+    "ch": "You have blacklist and incoming_ip. Print \"Connection Blocked\" if it is in blacklist, otherwise \"Connection Allowed\".",
+    "starter": "blacklist = [\"45.33.12.9\", \"185.220.101.1\"]\nincoming_ip = \"185.220.101.1\"\n# Check and print the appropriate result\n",
+    "checks": [
+      "Check incoming_ip in blacklist",
+      "else case"
+    ]
+  },
+  "64": {
+    "title": "File Permissions (the rwx concept)",
+    "ex": "Every file on Unix/Linux systems has read r, write w, and execute x permissions for the owner, the group, and others.",
+    "im": "A file with execute permission open to everyone (777) is a serious security hole that must be detected and prevented.",
+    "example": "Permission 644 (read and write for the owner, read-only for others) is far safer than 777 (full permissions for everyone).",
+    "mistakes": [
+      "Giving execute (x) permission to files that don't need it at all, which widens the attack surface for no reason.",
+      "Using 777 as a quick fix for permission problems without understanding the real security risks behind it."
+    ],
+    "ch": "You have permissions=\"777\". Print \"⚠ Insecure Permissions\" if the value equals \"777\".",
+    "starter": "permissions = \"777\"\n# Check whether permissions == \"777\" and print a warning\n",
+    "checks": [
+      "Check for permission 777"
+    ]
+  },
+  "65": {
+    "title": "Generating a Random Password",
+    "ex": "You can combine random.randint() with a for loop to build a random password from several digits.",
+    "im": "Automatically generating strong random passwords is far better than relying on users to pick easily guessed words.",
+    "example": "For more security you can combine random.choice() with letters, digits, and symbols together instead of digits only, for a much stronger password.",
+    "mistakes": [
+      "Using digits only for the password, which makes it weak and easy to guess compared with a mix of letters, digits, and symbols.",
+      "Using the regular random library (not cryptographically secure) instead of secrets in real sensitive applications."
+    ],
+    "ch": "Use a for loop to generate a password of 8 random digits (0-9), append them to password, and print it.",
+    "starter": "import random\npassword = \"\"\n# Add 8 random digits to password inside a for loop\n\nprint(password)\n",
+    "checks": [
+      "Loop 8 times",
+      "Generate a random digit",
+      "Build the password"
+    ]
+  },
+  "66": {
+    "title": "Rate Limiting",
+    "ex": "Rate limiting stops a user or attacker from retrying more than a certain number of times within a short period.",
+    "im": "This technique is the main line of defense against repeated password-guessing attacks (Brute Force).",
+    "example": "A time factor is often added too: locking the account for 15 minutes after exceeding the limit, not permanently, to avoid annoying the real user.",
+    "mistakes": [
+      "Not resetting the attempts counter after a successful login, which needlessly blocks the user from new attempts later.",
+      "Setting a very low maximum number of attempts, which may annoy real users who sometimes forget their password."
+    ],
+    "ch": "You have attempts=6 and max_attempts=5. Print \"Account Locked\" if the attempts exceed the maximum.",
+    "starter": "attempts = 6\nmax_attempts = 5\n# Compare the two values and print \"Account Locked\" if needed\n",
+    "checks": [
+      "Compare attempts with max_attempts"
+    ]
+  },
+  "67": {
+    "title": "Encoding vs. Encryption",
+    "ex": "Encoding such as Base64 can be reversed easily without a key, while real encryption requires a secret key to decrypt.",
+    "im": "A common and dangerous mistake is using Base64 alone to protect sensitive data, when it is only an encoding and not real protection.",
+    "example": "Anyone who knows the text is Base64-encoded can decode it instantly without any secret key — that is the fundamental difference from real encryption.",
+    "mistakes": [
+      "Using Base64 to store passwords or sensitive data believing it is \"encrypted\", when it is completely exposed to anyone who knows how to decode it.",
+      "Mixing up the terms Encoding and Encryption in security conversations, even though they differ completely in purpose and protection."
+    ],
+    "ch": "Decode encoded_config using base64.b64decode(), then print the result after decode(\"utf-8\").",
+    "starter": "import base64\nencoded_config = base64.b64encode(\"db_password=123\".encode())\n# Decode encoded_config and print it as text\n",
+    "checks": [
+      "Use b64decode",
+      "Convert the result to utf-8 text"
+    ]
+  },
+  "68": {
+    "title": "Project: Password Auditing Tool",
+    "ex": "A comprehensive project that combines conditions, len(), and regex to build a real multi-criteria password auditing tool.",
+    "im": "This is exactly what professional account-creation systems do before accepting any new password.",
+    "example": "You can later extend the function to also check for an uppercase letter and a special character together, to become a complete professional auditing tool.",
+    "mistakes": [
+      "Checking only one condition (length) without the other criteria, which wrongly lets passwords like 'aaaaaaaa' count as \"strong\".",
+      "Forgetting to import the re library before using re.search() inside the function."
+    ],
+    "ch": "Write audit_password(pw) that returns \"Strong\" only if len(pw)>=8 and it contains a digit (re.search(r\"\\d\", pw)), otherwise \"Weak\".",
+    "starter": "import re\n\ndef audit_password(pw):\n    # Return \"Strong\" if len(pw)>=8 and it contains a digit, otherwise \"Weak\"\n    pass\n\nprint(audit_password(\"Secure123\"))\n",
+    "checks": [
+      "Define the function",
+      "Check the length",
+      "Check for a digit",
+      "Use return"
+    ]
+  },
+  "69": {
+    "title": "Project: Security Log Analyzer",
+    "ex": "A project that combines lists, regex, and loops to build a real log analyzer that extracts and classifies events in one pass.",
+    "im": "This is the essence of how miniature SIEM systems work: read a log, extract data, and classify it automatically.",
+    "example": "You can extend the project to store the results in a list or a separate report file instead of just printing them directly, preparing for later analysis.",
+    "mistakes": [
+      "Forgetting that re.findall() returns a list even when there is only one match, so you always need to handle it as a list.",
+      "Processing each line in isolation without collecting the overall results, which makes it harder to see the full picture later."
+    ],
+    "ch": "For each line in logs that contains the word \"Blocked\", extract the IP using re.findall and print it.",
+    "starter": "import re\nlogs = [\"10.0.0.1 - Blocked\", \"10.0.0.2 - Allowed\", \"10.0.0.3 - Blocked\"]\n# For each line containing \"Blocked\", extract the IP using re.findall and print it\n",
+    "checks": [
+      "Loop over logs",
+      "Check for the word Blocked",
+      "Extract the IP with regex"
+    ]
+  },
+  "70": {
+    "title": "Capstone Project: A Complete Security Alert System",
+    "ex": "The final project combines everything you've learned: functions, hashlib, conditions, and formatted printing in one complete system.",
+    "im": "This simulates building a real professional security tool from scratch using Python alone, which is the final skill required.",
+    "example": "You can extend this system to also save alerts to a permanent JSON file using what you learned earlier in the libraries module.",
+    "mistakes": [
+      "Relying on only the first 8 characters of the hash as an identifier reduces uniqueness slightly compared with the full hash (but it's acceptable for learning).",
+      "Forgetting to format the final message clearly so a real security analyst can read it easily during an emergency incident."
+    ],
+    "ch": "Complete generate_alert(event, severity): compute alert_id from hashlib, then print a report that includes alert_id, severity, and event.",
+    "starter": "import hashlib\n\ndef generate_alert(event, severity):\n    alert_id = hashlib.sha256(event.encode()).hexdigest()[:8]\n    # Print a report that includes alert_id, severity, and event\n    pass\n\ngenerate_alert(\"Unauthorized Access\", \"High\")\n",
+    "checks": [
+      "Use hashlib.sha256",
+      "Use the alert_id variable",
+      "Print a report formatted with an f-string"
+    ]
+  },
+  "71": {
+    "title": "Decorators - Basics",
+    "ex": "A decorator is a function that wraps another function to add extra behavior around it without changing its original code, and it is applied by putting @decorator_name right above the function definition.",
+    "im": "Used to automatically add logging, timing, or permission checks to any security function without repeating the same code in every function.",
+    "example": "You can also apply more than one decorator to the same function, in order from the one closest to the function to the farthest at actual execution.",
+    "mistakes": [
+      "Forgetting return wrapper at the end of the outer decorator, so it returns None instead of the new wrapped function.",
+      "Mixing up the original function name func and the wrapper function name wrapper when calling inside the decorator."
+    ],
+    "ch": "Define a decorator named log_call that prints a message before running any function it is applied to, then use it on a scan() function.",
+    "starter": "def log_call(func):\n    def wrapper():\n        # Print \"Calling scan()...\" before calling func()\n        return func()\n    return wrapper\n\n@log_call\ndef scan():\n    print(\"Scanning...\")\n\nscan()\n",
+    "checks": [
+      "Define the outer function",
+      "Use the decorator",
+      "Print a message before execution"
+    ]
+  },
+  "72": {
+    "title": "Decorators with Arguments",
+    "ex": "For the wrapped function (wrapper) to work with any number of arguments, it must accept *args and **kwargs and pass them on to the original function when calling it.",
+    "im": "Real security tools need decorators that work with any function regardless of its number of parameters, such as measuring the run time of any scan function.",
+    "example": "You can also write a decorator that itself accepts arguments (like @retry(times=3)), which requires an extra wrapping level around what you learned here.",
+    "mistakes": [
+      "Forgetting @functools.wraps(func) above wrapper in professional code, which makes the resulting function lose its original name and documentation.",
+      "Thinking *args, **kwargs are always required, even when the target function accepts no parameters."
+    ],
+    "ch": "Edit log_call to accept *args, **kwargs and pass them to func, then use it on a scan(host) function that takes a parameter.",
+    "starter": "def log_call(func):\n    def wrapper(*args, **kwargs):\n        print(\"Calling...\")\n        # Pass args and kwargs to func() and return the result\n    return wrapper\n\n@log_call\ndef scan(host):\n    print(f\"Scanning {host}\")\n\nscan(\"10.0.0.1\")\n",
+    "checks": [
+      "Accept *args and **kwargs",
+      "Pass the arguments to the original function"
+    ]
+  },
+  "73": {
+    "title": "Generators - yield",
+    "ex": "A generator function uses yield instead of return to produce values one at a time without keeping all the results in memory at once.",
+    "im": "When scanning millions of IP addresses, using a generator saves a great deal of memory compared with building a full list of all the addresses first.",
+    "example": "You can use next(gen) to pull a single value from the generator by hand each time, instead of going through a full for loop at once.",
+    "mistakes": [
+      "Trying to iterate the same generator twice; once it has been fully consumed it is empty and returns no more values.",
+      "Mixing up yield and yield from when trying to delegate generation to another inner generator."
+    ],
+    "ch": "Write a generator function port_generator(start, end) that produces every port number between start and end using yield, then print each value with a for loop.",
+    "starter": "def port_generator(start, end):\n    for port in range(start, end):\n        # Produce port using yield\n        pass\n\nfor p in port_generator(20, 25):\n    print(p)\n",
+    "checks": [
+      "Define the generator function",
+      "Use yield to produce the value"
+    ]
+  },
+  "74": {
+    "title": "Generator Expressions",
+    "ex": "Like a list comprehension but with regular parentheses () instead of square brackets [], creating a generator instead of a full list, which saves memory when working with huge data.",
+    "im": "sum(x for x in logs if 'Failed' in x) computes the count directly without first building a full intermediate list in memory.",
+    "example": "You can also use max()/min() directly with a generator expression: max(x for x in ports) with no intermediate storage.",
+    "mistakes": [
+      "Adding square brackets [] instead of regular parentheses (), which turns it into a full list and loses the memory-saving benefit.",
+      "Trying to use the same generator expression more than once; it is consumed only once, like any generator."
+    ],
+    "ch": "Use a generator expression to compute the sum of the ports greater than 1000 in ports=[21,1433,80,3306] via sum().",
+    "starter": "ports = [21, 1433, 80, 3306]\n# Use a generator expression with sum() to compute the sum of ports > 1000\n",
+    "checks": [
+      "Use a generator expression inside sum",
+      "Print the result"
+    ]
+  },
+  "75": {
+    "title": "Context Managers - Using with",
+    "ex": "The with statement guarantees that a cleanup action (such as closing a file or connection) runs automatically when leaving the block, even if an error occurs during execution.",
+    "im": "Automatically closing network connections or log files prevents resource leaks in long-running security tools.",
+    "example": "with open('f.txt') as file: guarantees the file is closed even if an exception occurs while reading it, unlike manual open()/close(), which is easy to forget.",
+    "mistakes": [
+      "Opening a file without with and forgetting to call close() by hand later, especially if an exception prevents reaching the close() line.",
+      "Thinking with works automatically with any object, when it requires support for the __enter__/__exit__ protocol specifically."
+    ],
+    "ch": "(Simulation) You have a variable log_content that represents a file's content. Print a message confirming that with will be used to guarantee the file closes automatically.",
+    "starter": "log_content = \"Scan started\\nScan complete\"\n# Print a message confirming that with is used to manage the file safely\n",
+    "checks": [
+      "Print an explanatory message",
+      "Mention with in the message or the code"
+    ]
+  },
+  "76": {
+    "title": "Custom Context Managers",
+    "ex": "You can create your own context manager by defining a class with a method named __enter__ (runs on entry) and a method named __exit__ (always runs on exit).",
+    "im": "A security scanning tool can use a custom context manager to guarantee that the start and end of every scan are logged automatically, whatever happens during it.",
+    "example": "__exit__ can return True to swallow any exception raised inside the with block instead of letting it propagate outside.",
+    "mistakes": [
+      "Forgetting to define one of the two methods (__enter__ or __exit__), even though both are required together for the full with protocol.",
+      "Forgetting that __enter__ must return a value (usually self) so it is available through as inside the with statement."
+    ],
+    "ch": "Define a class ScanSession with an __enter__ that prints 'Scan started' and returns self, and an __exit__ that prints 'Scan ended', then use it with with.",
+    "starter": "class ScanSession:\n    def __enter__(self):\n        print(\"Scan started\")\n        return self\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        # Print \"Scan ended\"\n        pass\n\nwith ScanSession() as s:\n    print(\"Scanning...\")\n",
+    "checks": [
+      "Define __enter__",
+      "Define __exit__",
+      "Use the class with with"
+    ]
+  },
+  "77": {
+    "title": "Basic Type Hints",
+    "ex": "Type hints are written after a colon : to show the expected type of a parameter or return value, without Python actually enforcing them at run time.",
+    "im": "Spelling out types in security functions (like is_valid_ip(ip: str) -> bool) makes the code clearer to any other developer and exposes potential bugs through checking tools such as mypy.",
+    "example": "You can use Optional[str] from the typing library to indicate that the value may be a str or None.",
+    "mistakes": [
+      "Believing Python automatically rejects values of the wrong type because of type hints, when they are hints that are not enforced at run time.",
+      "Forgetting -> to specify the return type, so only the parameter types are written without stating what is returned."
+    ],
+    "ch": "Define a function is_valid_port(port: int) -> bool that checks that the value is between 0 and 65535, using type hints correctly.",
+    "starter": "def is_valid_port(port: int) -> bool:\n    # Return True if port is between 0 and 65535\n    pass\n\nprint(is_valid_port(8080))\n",
+    "checks": [
+      "Use type hints in the signature",
+      "Use return"
+    ]
+  },
+  "78": {
+    "title": "Dataclasses",
+    "ex": "@dataclass is a ready-made decorator that automatically generates __init__ and other dunder methods for classes used mainly to store data, without writing them by hand.",
+    "im": "Representing a complete security event record (IP, type, time) as a dataclass is clearer and much shorter than writing a regular class with a manual __init__.",
+    "example": "You can add default values to fields: severity: str = 'Low', exactly like regular function parameters with defaults.",
+    "mistakes": [
+      "Forgetting to import dataclass from the dataclasses library before using @dataclass right above the class.",
+      "Forgetting to write a type hint for each field; it is mandatory to define dataclass fields correctly."
+    ],
+    "ch": "Import dataclass from dataclasses, and define SecurityEvent with two fields ip:str and severity:str, then create an object and print it.",
+    "starter": "from dataclasses import dataclass\n\n@dataclass\nclass SecurityEvent:\n    ip: str\n    severity: str\n\nevent = SecurityEvent(\"10.0.0.1\", \"High\")\nprint(event)\n",
+    "checks": [
+      "Import dataclass",
+      "Use the decorator",
+      "Define the ip field with its type"
+    ]
+  },
+  "79": {
+    "title": "The itertools Library",
+    "ex": "The itertools library provides ready-made tools for working with iterables, such as chain() to join several lists into one iterable without building a whole new list.",
+    "im": "Joining port lists from several sources (like results of different scans) with itertools.chain is more efficient than combining them by hand with the + operator.",
+    "example": "itertools.count(start=1) creates an infinite counter starting at 1, very useful when combined with break to control by hand when it stops.",
+    "mistakes": [
+      "Forgetting to import itertools before using any of its many functions.",
+      "Trying to print the result of itertools.chain() directly expecting to see a list, when you must convert it with list() first to see everything."
+    ],
+    "ch": "Import itertools and use chain to merge ports1=[21,22] and ports2=[80,443] into one list via list().",
+    "starter": "import itertools\nports1 = [21, 22]\nports2 = [80, 443]\n# Use itertools.chain to merge them, then convert the result to a list and print it\n",
+    "checks": [
+      "Use itertools.chain",
+      "Convert the result to a list"
+    ]
+  },
+  "80": {
+    "title": "functools - lru_cache",
+    "ex": "@lru_cache is a ready-made decorator that automatically stores the results of previous calls to a function, so the same inputs are never recomputed — it greatly speeds up heavy or frequently repeated functions.",
+    "im": "A function that checks an IP address's reputation through a slow query can be sped up greatly with lru_cache if the same address is checked several times in a row.",
+    "example": "You can clear the stored cache by hand with slow_check.cache_clear(), useful when the underlying data actually changes.",
+    "mistakes": [
+      "Using lru_cache on a function that returns different results for the same inputs over time, which stores a stale, wrong result without updating it.",
+      "Forgetting that lru_cache requires hashable arguments, so passing a list as an argument raises a TypeError."
+    ],
+    "ch": "Import lru_cache from functools and use it on a function slow_check(ip) that prints 'Computing...' and returns True, and call it twice with the same value.",
+    "starter": "from functools import lru_cache\n\n@lru_cache\ndef slow_check(ip):\n    print(\"Computing...\")\n    return True\n\nslow_check(\"10.0.0.1\")\nslow_check(\"10.0.0.1\")\n",
+    "checks": [
+      "Import lru_cache",
+      "Use the decorator"
+    ]
+  },
+  "81": {
+    "title": "Dict and Set Comprehensions",
+    "ex": "Exactly like a list comprehension but with {} braces and a key:value form for a dictionary, or a single value only for a set, to build dictionaries or sets in one line.",
+    "im": "Building a dictionary that links each IP to the number of times it appears in the logs directly with a dict comprehension is clearer than a traditional for loop with manual setup.",
+    "example": "You can also add a filter condition inside a dict comprehension: {p:'open' for p in ports if p>1000} to include only selected items.",
+    "mistakes": [
+      "Mixing up a dict comprehension ({k:v for...}) and a set comprehension ({x for...}); the only difference is whether there is a colon : or not.",
+      "Forgetting that the result of a set comprehension is unordered, so you shouldn't rely on the order of its items later in the code."
+    ],
+    "ch": "You have ports=[21,22,80]. Create a dictionary port_status via a dict comprehension that maps each port to the text 'open' as its value, then print it.",
+    "starter": "ports = [21, 22, 80]\n# Create port_status via a dict comprehension: each port is a key and its value is \"open\"\n",
+    "checks": [
+      "Use a dict comprehension correctly",
+      "Print the result"
+    ]
+  },
+  "82": {
+    "title": "global and nonlocal",
+    "ex": "Inside a function, assigning to a variable with the same name as a global variable creates a new local variable by default; the global keyword forces Python to write to the original global variable instead.",
+    "im": "A running total of security alerts across the whole program often needs global to be updated from different functions without passing it by hand each time.",
+    "example": "nonlocal is used for the very similar case with nested functions (a function inside a function), to write to the variable of the enclosing outer function.",
+    "mistakes": [
+      "Forgetting the global keyword before trying to modify a global variable inside a function, which creates a separate local copy with no error message to warn you.",
+      "Overusing global to simplify code, even though it makes it much harder to track who modifies the variable in large programs."
+    ],
+    "ch": "You have a global alert_count=0. Write a function increment_alerts() that uses global to increase the value by 1, then call it and print the result.",
+    "starter": "alert_count = 0\n\ndef increment_alerts():\n    # Use global to increase alert_count by 1\n    pass\n\nincrement_alerts()\nprint(alert_count)\n",
+    "checks": [
+      "Use global",
+      "Increase the value"
+    ]
+  },
+  "83": {
+    "title": "Multiple Inheritance and MRO",
+    "ex": "Python lets a class inherit from more than one parent class at once: class C(A, B), and the order in which a method is looked up in case of a conflict is decided by the MRO (Method Resolution Order) algorithm.",
+    "im": "You can combine the behavior of a network device (NetworkDevice) with loggable behavior (Loggable) in a single class via multiple inheritance instead of repeating the code in every class.",
+    "example": "ClassName.__mro__ shows the actual lookup order among the multiple parent classes, very useful to understand which method will actually be called in a conflict.",
+    "mistakes": [
+      "Overusing multiple inheritance across several complex levels, which makes it very hard to trace the source of any method later.",
+      "Thinking the inheritance order class C(A, B) doesn't matter, when it determines exactly which method is used first when names conflict."
+    ],
+    "ch": "Define NetworkDevice with a connect() method, Loggable with a log() method, then a Router that inherits from both, and call a method from each.",
+    "starter": "class NetworkDevice:\n    def connect(self):\n        print(\"Connected\")\n\nclass Loggable:\n    def log(self):\n        print(\"Logging...\")\n\nclass Router(NetworkDevice, Loggable):\n    pass\n\nr = Router()\nr.connect()\nr.log()\n",
+    "checks": [
+      "Inherit from two classes at once",
+      "Call a method from the first",
+      "Call a method from the second"
+    ]
+  },
+  "84": {
+    "title": "Abstract Base Classes",
+    "ex": "An abstract class (using ABC and abstractmethod) forces any child class to implement certain methods, otherwise Python refuses to create an object from it at all.",
+    "im": "Designing a unified interface for all the \"scanners\" in a large security system guarantees that every new tool implements the scan() method through a basic abstract class.",
+    "example": "Trying to create an object directly from a class that inherits from ABC and has an unimplemented abstract method raises a TypeError immediately, preventing the wrong creation.",
+    "mistakes": [
+      "Forgetting @abstractmethod above the abstract function; without it the child class is not actually forced to implement it.",
+      "Trying to create an object directly from the abstract class itself, which is always forbidden if it has at least one abstract method."
+    ],
+    "ch": "Import ABC and abstractmethod, define the abstract Scanner with an abstract scan() method, then PortScanner inherits it and actually implements scan().",
+    "starter": "from abc import ABC, abstractmethod\n\nclass Scanner(ABC):\n    @abstractmethod\n    def scan(self):\n        pass\n\nclass PortScanner(Scanner):\n    def scan(self):\n        print(\"Scanning ports...\")\n\ns = PortScanner()\ns.scan()\n",
+    "checks": [
+      "Import ABC and abstractmethod",
+      "Define an abstract method",
+      "Inherit and implement the abstract method"
+    ]
+  },
+  "85": {
+    "title": "Enum",
+    "ex": "An Enum creates a fixed set of named values, preventing the common typos that happen when using free text like 'high', 'High', or 'HIGH' as severity values.",
+    "im": "Classifying the severity of security alerts with an Enum (Severity.HIGH instead of the text 'high') prevents accidentally writing a value that doesn't even exist.",
+    "example": "You can compare Enum values directly with == or is, and both work reliably because every Enum member is unique and constant for the whole run of the program.",
+    "mistakes": [
+      "Using free strings instead of an Enum to represent limited fixed states, which allows silent typos that pass with no warning.",
+      "Forgetting to import Enum from the enum library before using it to define a new class that inherits from it."
+    ],
+    "ch": "Import Enum, define Severity(Enum) with the members LOW, MEDIUM, and HIGH, then print Severity.HIGH.",
+    "starter": "from enum import Enum\n\nclass Severity(Enum):\n    LOW = 1\n    MEDIUM = 2\n    HIGH = 3\n\nprint(Severity.HIGH)\n",
+    "checks": [
+      "Import Enum",
+      "Define a new Enum",
+      "Define the HIGH member"
+    ]
+  },
+  "86": {
+    "title": "The logging Library",
+    "ex": "The built-in logging library provides a professional logging system with different severity levels (DEBUG, INFO, WARNING, ERROR, CRITICAL), far better than relying on print() in real projects.",
+    "im": "A real security system needs to record all events at clear levels, so an analyst can filter only the critical events when reviewing a huge log later.",
+    "example": "logging.basicConfig(level=logging.INFO) sets the minimum severity level that is actually printed; any message below that level is silently ignored.",
+    "mistakes": [
+      "Using print() for logging in large real projects instead of logging, which makes it hard to control the level of detail later without changing the code.",
+      "Forgetting to call logging.basicConfig() first, so some messages may not appear at the expected level without this setup."
+    ],
+    "ch": "Import logging and use logging.warning() to print the warning message 'Suspicious activity detected'.",
+    "starter": "import logging\n# Use logging.warning() to print an appropriate warning message\n",
+    "checks": [
+      "Import logging",
+      "Use logging.warning"
+    ]
+  },
+  "87": {
+    "title": "The argparse Library",
+    "ex": "argparse builds a professional command-line interface for your tool, reading the arguments passed at startup (like --host and --port) and validating them automatically.",
+    "im": "Professional security tools are usually run from the command line with flexible arguments such as: python scanner.py --host 10.0.0.1 --port 443, and argparse is the standard tool for this.",
+    "example": "argparse automatically generates a help message (--help) showing all available arguments, without you having to write it by hand.",
+    "mistakes": [
+      "Forgetting to call parser.parse_args() at the end to actually read the arguments after defining them all.",
+      "Not specifying type=int for a numeric argument such as the port, so the value arrives as text by default and needs manual conversion later."
+    ],
+    "ch": "Import argparse, create an ArgumentParser, add a --host argument with add_argument, then print a message confirming the parser is set up.",
+    "starter": "import argparse\n\nparser = argparse.ArgumentParser()\n# Add a --host argument using parser.add_argument\nprint(\"Parser configured\")\n",
+    "checks": [
+      "Import argparse",
+      "Create an ArgumentParser",
+      "Add the --host argument"
+    ]
+  },
+  "88": {
+    "title": "Safe subprocess",
+    "ex": "subprocess.run() runs external system commands; passing the command as a list (['ping','-c','1',host]) instead of a single string with shell=True completely prevents command injection, whatever the content of host.",
+    "im": "Using shell=True while merging user input into a single command string is exactly the command injection vulnerability you learned about earlier — subprocess in list form solves it at the root.",
+    "example": "subprocess.run(cmd_list, capture_output=True) captures the command's output (stdout/stderr) as text you can process in code instead of only printing it directly.",
+    "mistakes": [
+      "Using subprocess.run(cmd_string, shell=True) with user input directly, which opens a very dangerous command injection hole.",
+      "Forgetting to convert all items of the command list to strings, since passing an integer directly inside the list can cause a type error."
+    ],
+    "ch": "Import subprocess, and use subprocess.run in the safe list form ['echo', 'test'] instead of a single string with shell=True.",
+    "starter": "import subprocess\n# Use subprocess.run in the safe list form: [\"echo\", \"test\"]\n",
+    "checks": [
+      "Import subprocess",
+      "Use the safe list form instead of shell=True"
+    ]
+  },
+  "89": {
+    "title": "Environment Variables with os.environ",
+    "ex": "Environment variables store sensitive settings (like API keys) outside the source code itself, and are read through os.environ.get('NAME').",
+    "im": "Storing passwords or API keys directly inside the source code (hardcoding) is a common and dangerous security mistake; environment variables solve this at the root.",
+    "example": "os.environ.get('KEY', 'default') returns a safe default value if the variable isn't defined, instead of causing a direct KeyError.",
+    "mistakes": [
+      "Writing API keys or passwords directly as fixed strings in the source code, which exposes them to leaks when the code is pushed to a public repository.",
+      "Using os.environ['KEY'] directly instead of .get(), which stops the program with an error if the variable isn't defined at all."
+    ],
+    "ch": "Import os and use os.environ.get() to read a variable named 'API_KEY' with the default value 'not_set', and print the result.",
+    "starter": "import os\n# Read the environment variable API_KEY with the default \"not_set\" using os.environ.get()\n",
+    "checks": [
+      "Import os",
+      "Use os.environ.get safely"
+    ]
+  },
+  "90": {
+    "title": "asyncio Basics",
+    "ex": "asyncio is a built-in library for asynchronous programming in Python, letting you run several operations (like scanning several devices) almost concurrently without full threading.",
+    "im": "Scanning hundreds of devices on a network is much faster with asyncio than scanning them one after another slowly.",
+    "example": "await is used only inside a function defined with async def, and waits for another asynchronous operation to finish without freezing the rest of the program while it waits.",
+    "mistakes": [
+      "Forgetting the word async before def when defining a function that contains await, which causes an immediate syntax error.",
+      "Trying to call a regular async function without await or asyncio.run(), which returns an unexecuted coroutine object instead of the actual result."
+    ],
+    "ch": "Import asyncio, define an async function named scan_async() that prints 'Scan complete', then run it via asyncio.run().",
+    "starter": "import asyncio\n\nasync def scan_async():\n    print(\"Scan complete\")\n\n# Run the function using asyncio.run()\n",
+    "checks": [
+      "Import asyncio",
+      "Define an async function",
+      "Run the function via asyncio.run"
+    ]
+  },
+  "91": {
+    "title": "Sockets Concept",
+    "ex": "A socket is a network communication endpoint between two devices, and the built-in socket library is the foundation on which almost every networking program in Python is built.",
+    "im": "Understanding socket.AF_INET (the IPv4 address family) and socket.SOCK_STREAM (the TCP protocol) is essential to understand how professional network scanning tools are built from scratch.",
+    "example": "socket.settimeout(seconds) stops the tool from freezing forever waiting for a response from an unresponsive device, a necessary safety step in any real scanning tool.",
+    "mistakes": [
+      "Forgetting to set a timeout when creating a socket connection, which can make the tool wait forever for a response from an unresponsive device.",
+      "Mixing up SOCK_STREAM (TCP, reliable and ordered) and SOCK_DGRAM (UDP, faster but with no guarantee of order or delivery)."
+    ],
+    "ch": "Import socket, create a socket object with AF_INET and SOCK_STREAM, and print a message confirming it was created successfully.",
+    "starter": "import socket\n# Create a socket object with socket.AF_INET and socket.SOCK_STREAM\nprint(\"Socket created\")\n",
+    "checks": [
+      "Import socket",
+      "Create the socket correctly"
+    ]
+  },
+  "92": {
+    "title": "Packet Analysis (Simulation)",
+    "ex": "A network packet contains structured data such as the source and destination addresses and the protocol type; analyzing it means extracting these fields from the raw received data.",
+    "im": "Network traffic analysis tools (like Wireshark) do exactly this: break raw data down into understandable packets that a security analyst can read and interpret.",
+    "example": "In real Python, specialized libraries such as scapy are used to analyze real packets; this lesson only simulates the basic concept with a simple dictionary.",
+    "mistakes": [
+      "Mixing up real packet analysis (which requires special privileges and handling raw bytes) with the simplified educational simulation here.",
+      "Assuming all packets have the same fixed structure, when different protocols (TCP, UDP, ICMP) have completely different fields."
+    ],
+    "ch": "You have packet, a dictionary simulating a network packet with the keys src, dst, and protocol. Print a formatted message summarizing these three fields.",
+    "starter": "packet = {\"src\": \"10.0.0.5\", \"dst\": \"10.0.0.1\", \"protocol\": \"TCP\"}\n# Print a formatted message summarizing src, dst, and protocol\n",
+    "checks": [
+      "Access the dictionary fields",
+      "Print the packet summary"
+    ]
+  },
+  "93": {
+    "title": "Advanced File Permissions",
+    "ex": "os.stat(path) returns detailed information about a file, including st_mode, which holds the permission data; it can be converted to a readable form like rwxr-xr-x through the stat library.",
+    "im": "Automatically reviewing the permissions of sensitive system files (looking for files writable by everyone, for example) is part of any comprehensive server security audit.",
+    "example": "stat.filemode(mode) converts the octal permission number into the familiar text like '-rwxr-xr-x' that you see in ls -l commands on Unix/Linux.",
+    "mistakes": [
+      "Mixing up the octal permission number (like 0o755) and its readable text form (like rwxr-xr-x); they are two different representations of the same meaning.",
+      "Assuming os.stat works the same way on every operating system, when some fields are specific to Unix/Linux systems."
+    ],
+    "ch": "(Simulation) You have permissions_octal = 0o777. Print the warning 'Insecure: world-writable' because this permission lets everyone write.",
+    "starter": "permissions_octal = 0o777\n# Print a warning because 0o777 means full permissions for everyone (insecure)\n",
+    "checks": [
+      "Use the given variable",
+      "Print the warning message"
+    ]
+  },
+  "94": {
+    "title": "Safe YAML/Config Parsing",
+    "ex": "Configuration files (like YAML or JSON) should always be parsed with dedicated safe parsers (yaml.safe_load instead of the regular yaml.load) to avoid executing possible malicious code inside the file.",
+    "im": "Some older YAML formats allow embedding full Python calls inside the file itself; yaml.safe_load() blocks this dangerous feature and reads the data only, safely.",
+    "example": "The same principle as \"JSON.parse instead of eval\" that you learned earlier applies here exactly: always use the safe parser dedicated to data, and avoid any parser that allows code execution.",
+    "mistakes": [
+      "Using the regular yaml.load() instead of yaml.safe_load(), even though the former may allow executing malicious code from an untrusted file.",
+      "Trusting configuration files that come from an outside source without checking their content, just like any other untrusted user input."
+    ],
+    "ch": "(Simulation without a real yaml library) Print a message stressing the importance of using yaml.safe_load() instead of yaml.load() when reading external configuration files.",
+    "starter": "# Print a message confirming the use of the safe yaml.safe_load()\n",
+    "checks": [
+      "Mention safe_load in the message",
+      "Print the message"
+    ]
+  },
+  "95": {
+    "title": "Unit Testing with unittest",
+    "ex": "The built-in unittest library provides a professional framework for writing organized tests, through a class that inherits from unittest.TestCase and methods that start with test_.",
+    "im": "Before releasing a security tool, writing formal tests with unittest (instead of scattered assert statements) ensures that no future change to the code silently breaks existing functionality.",
+    "example": "self.assertEqual(a, b) inside a test method checks that a equals b, and shows a clear failure message containing both actual values if they don't match.",
+    "mistakes": [
+      "Naming test methods with names that don't start with test_, since unittest automatically recognizes only methods that start with exactly this prefix.",
+      "Writing one giant test that checks everything together instead of splitting it into several small tests, each checking one specific case."
+    ],
+    "ch": "Import unittest, define a class TestSecurity(unittest.TestCase) with a method test_port_valid that checks via assertTrue that 443 is between 0 and 65535.",
+    "starter": "import unittest\n\nclass TestSecurity(unittest.TestCase):\n    def test_port_valid(self):\n        # Use self.assertTrue to check that 0 <= 443 <= 65535\n        pass\n",
+    "checks": [
+      "Import unittest",
+      "Inherit from TestCase",
+      "Use assertTrue"
+    ]
+  },
+  "96": {
+    "title": "Basic Mocking",
+    "ex": "Mocking replaces a real part of the system (like a slow network call) with a fake object that imitates its behavior during testing, to avoid depending on slow or unreliable real external resources.",
+    "im": "Testing a function that depends on a slow or costly real external API call becomes fast and reliable by replacing it with a Mock that returns a known fixed result.",
+    "example": "from unittest.mock import patch lets you temporarily replace a real function with a Mock during the test only, after which the original function returns automatically.",
+    "mistakes": [
+      "Testing functions that depend on real external resources (network, database) without Mocking, which makes the tests slow and unreliable.",
+      "Overusing Mock even for simple parts that don't need it, which complicates the tests for no real reason."
+    ],
+    "ch": "Import Mock from unittest.mock, create a fake object fake_api and set fake_api.return_value = 'OK', then call it and print the result.",
+    "starter": "from unittest.mock import Mock\n\nfake_api = Mock()\n# Set fake_api.return_value to \"OK\", then call it and print the result\n",
+    "checks": [
+      "Import Mock",
+      "Set the fake return value"
+    ]
+  },
+  "97": {
+    "title": "Advanced Rate Limiting (Token Bucket)",
+    "ex": "The Token Bucket algorithm hands out \"tokens\" at a fixed rate, and each request consumes one token; if the tokens run out, the request is rejected until they refill — more flexible than a simple counter because it allows reasonable short bursts.",
+    "im": "Real API systems use Token Bucket or similar algorithms instead of the simple attempts counter you learned earlier, to strike a better balance between security and user experience.",
+    "example": "Unlike a simple counter that resets all at once, tokens in a Token Bucket refill gradually over time, giving more flexibility for naturally varying usage patterns.",
+    "mistakes": [
+      "Mixing up Token Bucket (which allows reasonable short bursts) and the simple counter (which rejects immediately once a fixed limit is exceeded, with no flexibility).",
+      "Designing the system without thinking about how tokens \"refill\" over time, which is the core difference from just a counter that resets periodically."
+    ],
+    "ch": "You have tokens=3 and requested=5. Print 'Rate limited' if requested is greater than the tokens currently available.",
+    "starter": "tokens = 3\nrequested = 5\n# Compare requested with the available tokens and print \"Rate limited\" if needed\n",
+    "checks": [
+      "Compare requests with the available tokens"
+    ]
+  },
+  "98": {
+    "title": "Project: A Complete Network Scanning Tool",
+    "ex": "A project that combines functions, lists, and conditions to build a complete port scanning tool that classifies each port and produces an organized final report in one pass.",
+    "im": "This simulates exactly the first step in any real professional security scanning tool: sweep a range, classify the results, then show a clear, readable report.",
+    "example": "You can extend this tool later by adding logging and argparse to read the range from the command line instead of the fixed range here.",
+    "mistakes": [
+      "Forgetting to clearly classify the results (open/closed) in the final report; a report without a clear classification is less useful in practice for a security analyst.",
+      "Writing the scanning and reporting logic in one giant function instead of splitting it into smaller functions, each responsible for one task."
+    ],
+    "ch": "Write a function scan_report(ports, open_ports) that returns a list of strings classifying each port in ports as 'Open' or 'Closed' based on open_ports.",
+    "starter": "def scan_report(ports, open_ports):\n    report = []\n    for p in ports:\n        # Add \"Port {p}: Open\" or \"Port {p}: Closed\" to report\n        pass\n    return report\n\nprint(scan_report([21, 22, 80], [22, 80]))\n",
+    "checks": [
+      "Define the function",
+      "Loop over the ports",
+      "Add the result to the report"
+    ]
+  },
+  "99": {
+    "title": "Project: A Professional Event Logging System",
+    "ex": "A project that combines logging, datetime, and classes to build a professional security event logging system that saves every event with a clear timestamp and severity level.",
+    "im": "This simulates the foundation layer of any real SIEM system: everything starts with organized, reliable event logging before any later analysis or alerting.",
+    "example": "You can later extend this system to actually write the logs to a file via logging.FileHandler instead of only printing to the console.",
+    "mistakes": [
+      "Relying on plain print() instead of a real logging system in a project that is supposed to be professional and maintainable.",
+      "Forgetting to clearly include the severity level in every logged message, which makes later filtering by importance harder."
+    ],
+    "ch": "Write a function log_event(severity, message) that prints a message in the format [severity] message using an f-string.",
+    "starter": "def log_event(severity, message):\n    # Print in the format [severity] message\n    pass\n\nlog_event(\"HIGH\", \"Unauthorized access attempt\")\n",
+    "checks": [
+      "Define the function",
+      "Print with a formatted f-string"
+    ]
+  },
+  "100": {
+    "title": "Capstone Project: A Simulated SOC Dashboard",
+    "ex": "The final project combines everything you've learned across the whole module: classes, decorators, logging, and dataclasses, to build a miniature simulation of a real security monitoring dashboard (SOC Dashboard).",
+    "im": "This represents the peak of what you've learned: combining several advanced concepts together (not each concept in isolation) to build a complete system, just as real professional security tools work.",
+    "example": "You can imagine later extending this dashboard to include a real web interface (via Flask, for example) that shows these alerts interactively instead of plain text printing.",
+    "mistakes": [
+      "Settling for combining only one or two features instead of truly benefiting from integrating everything you've learned across the whole module in this closing project.",
+      "Not testing the final project with several scenarios before considering it complete and ready."
+    ],
+    "ch": "Complete the function dashboard_summary(events) that returns the count of events with severity='HIGH' only from the list of dictionaries events.",
+    "starter": "events = [{\"severity\": \"HIGH\", \"msg\": \"Breach attempt\"}, {\"severity\": \"LOW\", \"msg\": \"Login OK\"}, {\"severity\": \"HIGH\", \"msg\": \"Malware detected\"}]\n\ndef dashboard_summary(events):\n    # Count only events with severity == \"HIGH\" and return the count\n    pass\n\nprint(dashboard_summary(events))\n",
+    "checks": [
+      "Define the function",
+      "Check severity=HIGH",
+      "Use return"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+:root {
+  --void: #0e1621;
+  --panel: #16212f;
+  --panel2: #1b2a3c;
+  --border: #243447;
+  --border-soft: #334a63;
+  --text: #e6edf3;
+  --muted: #a3b4c8;
+  --dim: #7f93aa;
+  --green: #7dd3fc;
+  --cyan: #f0abfc;
+  --g-rgb: 125, 211, 252;
+  --c-rgb: 240, 171, 252;
+  --green-soft: rgba(125, 211, 252, .14);
+  --cyan-soft: rgba(240, 171, 252, .14);
+  --amber: #ffb020;
+  --red: #ff5d7a;
+  --glow-green: 0 0 0 1px rgba(125, 211, 252, .25), 0 0 26px -8px rgba(125, 211, 252, .4);
+  --glow-cyan: 0 0 0 1px rgba(240, 171, 252, .3), 0 0 26px -8px rgba(240, 171, 252, .45);
+  --fs: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--void);
+  color: var(--text);
+  font-size: calc(16px * var(--fs));
+}
+
+body {
+  background: transparent;
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+html[dir="ltr"] body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.mono {
+  font-family: 'Consolas', 'SFMono-Regular', 'Menlo', 'Courier New', monospace;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b7ea0;
+  border-radius: 4px;
+}
+
+.hidden { display: none !important; }
+.flex { display: flex !important; }
+
+.glow-text {
+  text-shadow: 0 0 8px rgba(var(--g-rgb), .55), 0 0 2px rgba(var(--g-rgb), .8);
+}
+
+.glow-green { box-shadow: var(--glow-green); }
+.glow-cyan { box-shadow: var(--glow-cyan); }
+
+.scanline {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(var(--g-rgb), .03) 0px,
+    rgba(var(--g-rgb), .03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.caret::after {
+  content: '█';
+  color: var(--green);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
+
+.fade-in { animation: fadeIn .3s ease both; }
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: .75rem;
+  padding: 1.75rem 0;
+}

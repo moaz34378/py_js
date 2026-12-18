@@ -1,0 +1,1703 @@
+{
+  "1": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {
+          "username": "\"zed99\""
+        },
+        "has": [
+          "zed99"
+        ],
+        "no": [
+          "admin"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "<class 'int'>"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "port": "\"x\""
+        },
+        "probe": null,
+        "want": "<class 'str'>"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "port": "4.5"
+        },
+        "probe": null,
+        "want": "<class 'float'>"
+      }
+    ]
+  },
+  "3": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "20.0"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "requests": "900",
+          "duration": "60"
+        },
+        "probe": null,
+        "want": "15.0"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "requests": "100",
+          "duration": "8"
+        },
+        "probe": null,
+        "want": "12.5"
+      }
+    ]
+  },
+  "4": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {
+          "simulated_input": "\"1.2.3.4\""
+        },
+        "has": [
+          "1.2.3.4"
+        ],
+        "no": [
+          "10.0.0.5"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "2026-08-05"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "log_line": "\"2027-01-09 Something else\""
+        },
+        "probe": null,
+        "want": "2027-01-09"
+      }
+    ]
+  },
+  "6": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {
+          "failed": "3"
+        },
+        "has": [
+          "False"
+        ],
+        "no": [
+          "True"
+        ]
+      },
+      {
+        "k": "has",
+        "set": {
+          "failed": "99"
+        },
+        "has": [
+          "True"
+        ],
+        "no": [
+          "False"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "8081"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "port_str": "\"22\""
+        },
+        "probe": null,
+        "want": "23"
+      }
+    ]
+  },
+  "8": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "True"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "port": "80"
+        },
+        "probe": null,
+        "want": "False"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "protocol": "\"UDP\""
+        },
+        "probe": null,
+        "want": "False"
+      }
+    ]
+  },
+  "9": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Blocked"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "1"
+        },
+        "probe": null,
+        "want": ""
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "3"
+        },
+        "probe": null,
+        "want": ""
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "4"
+        },
+        "probe": null,
+        "want": "Blocked"
+      }
+    ]
+  },
+  "10": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Medium"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "severity_score": "9"
+        },
+        "probe": null,
+        "want": "High"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "severity_score": "4"
+        },
+        "probe": null,
+        "want": "Medium"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "severity_score": "1"
+        },
+        "probe": null,
+        "want": "Low"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "severity_score": "8"
+        },
+        "probe": null,
+        "want": "High"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "severity_score": "3"
+        },
+        "probe": null,
+        "want": "Low"
+      }
+    ]
+  },
+  "11": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "3\n2\n1"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "5"
+        },
+        "probe": null,
+        "want": "5\n4\n3\n2\n1"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "0"
+        },
+        "probe": null,
+        "want": ""
+      }
+    ]
+  },
+  "12": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "1\n2\n3\n4\n5"
+      }
+    ]
+  },
+  "13": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "1\n2\n3\n4\n5\n6\n7"
+      }
+    ]
+  },
+  "14": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "suspicious_ips": "[\"a\"]"
+        },
+        "probe": null,
+        "want": "['a', '10.0.0.4']"
+      }
+    ]
+  },
+  "15": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Port Scan"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "event": "{\"ip\":\"1\",\"type\":\"DoS\",\"time\":\"2\"}"
+        },
+        "probe": null,
+        "want": "DoS"
+      }
+    ]
+  },
+  "16": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "('192.168.1.5', 443)"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(type(connection), len(connection), connection[1])",
+        "want": "<class 'tuple'> 2 443"
+      }
+    ]
+  },
+  "17": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^\\{('10\\.0\\.0\\.[123]'(, )?){3}\\}$"
+      },
+      {
+        "k": "re",
+        "set": {
+          "ips": "[\"x\",\"y\",\"x\",\"z\",\"z\"]"
+        },
+        "re": "^(?=.*'x')(?=.*'y')(?=.*'z')\\{('[xyz]'(, )?){3}\\}$"
+      }
+    ]
+  },
+  "18": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[1433, 3306, 8080]"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ports": "[80, 5000, 1001, 1000, 20]"
+        },
+        "probe": null,
+        "want": "[5000, 1001]"
+      }
+    ]
+  },
+  "19": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(is_valid_port(0), is_valid_port(65535), is_valid_port(-1), is_valid_port(65536), is_valid_port(80))",
+        "want": "True True False False True"
+      }
+    ]
+  },
+  "20": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(classify_risk(7), classify_risk(6), classify_risk(10), classify_risk(0))",
+        "want": "High Low High Low"
+      }
+    ]
+  },
+  "21": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^Scanning \\S+:443$"
+      }
+    ]
+  },
+  "22": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "log_event(\"x\", 2, None)\nlog_event()",
+        "want": "x\n2\nNone"
+      }
+    ]
+  },
+  "23": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "countdown(5)\ncountdown(0)",
+        "want": "5\n4\n3\n2\n1\nDone\nDone"
+      }
+    ]
+  },
+  "24": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(square(0), square(-3), square(12))",
+        "want": "0 9 144"
+      }
+    ]
+  },
+  "25": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[2048, 8080]"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ports": "[1, 1025, 1024, 5000]"
+        },
+        "probe": null,
+        "want": "[1025, 5000]"
+      }
+    ]
+  },
+  "26": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Invalid port"
+      },
+      {
+        "k": "has",
+        "set": {
+          "port_str": "\"80\""
+        },
+        "has": [],
+        "no": [
+          "Invalid port"
+        ]
+      }
+    ]
+  },
+  "27": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "ERR:InvalidIPError"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ip": "\"1.2.3.4\""
+        },
+        "probe": null,
+        "want": ""
+      }
+    ]
+  },
+  "28": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "3"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "file_content": "\"a\\nb\\nc\\nd\""
+        },
+        "probe": null,
+        "want": "4"
+      }
+    ]
+  },
+  "29": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {
+          "report": "\"XYZ123\""
+        },
+        "has": [
+          "XYZ123",
+          "report.txt"
+        ],
+        "no": [
+          "0 threats"
+        ]
+      }
+    ]
+  },
+  "30": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "13.0"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "144"
+        },
+        "probe": null,
+        "want": "12.0"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "2"
+        },
+        "probe": null,
+        "want": "1.4142135623730951"
+      }
+    ]
+  },
+  "31": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "<class '__main__.Device'>"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(type(firewall).__name__)",
+        "want": "Device"
+      }
+    ]
+  },
+  "32": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(Device(\"1.1.1.1\").ip, Device(\"x\").ip)",
+        "want": "1.1.1.1 x"
+      }
+    ]
+  },
+  "33": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(Device(\"10.1.1.1\").is_secure(), Device(\"11.0.0.1\").is_secure(), Device(\"110.0.0.1\").is_secure())",
+        "want": "True False False"
+      }
+    ]
+  },
+  "34": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Blocking traffic"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "Firewall(\"9\").block()\nprint(Firewall(\"9\").ip)",
+        "want": "Blocking traffic\n9"
+      }
+    ]
+  },
+  "35": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(Account(\"abc\").check(\"abc\"), Account(\"abc\").check(\"abd\"), Account(\"\").check(\"\"))",
+        "want": "True False True"
+      }
+    ]
+  },
+  "36": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^Router: traffic spike detected\\n(?!Router)\\S.*$"
+      }
+    ]
+  },
+  "37": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[ALERT] Malware detected"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(Alert(\"hello world\"))\nprint(str(Alert(\"x\")))",
+        "want": "[ALERT] hello world\n[ALERT] x"
+      }
+    ]
+  },
+  "38": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(IPTool.is_valid_ip(\"1.2.3.4\"), IPTool.is_valid_ip(\"1.2.3\"), IPTool.is_valid_ip(\"1.2.3.4.5\"), IPTool.is_valid_ip(\"a.b.c.d\"))",
+        "want": "True False False True"
+      }
+    ]
+  },
+  "39": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Scanning...\nGenerating report..."
+      }
+    ]
+  },
+  "40": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(\"ok\")",
+        "want": "ok"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(classify(9), classify(6), classify(7))",
+        "want": "High Low High"
+      }
+    ]
+  },
+  "41": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "True"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "path": "\"/nonexistent/zzz\""
+        },
+        "probe": null,
+        "want": "False"
+      }
+    ]
+  },
+  "42": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {},
+        "has": [
+          "pysec_tool.py"
+        ],
+        "no": []
+      }
+    ]
+  },
+  "43": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d(\\.\\d+)?$"
+      }
+    ]
+  },
+  "44": {
+    "free": false,
+    "tests": [
+      {
+        "k": "var",
+        "set": {},
+        "re": "^\\d{4}$"
+      }
+    ]
+  },
+  "45": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "<re.Match object; span=(6, 12), match='Failed'>"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "log_line": "\"nothing here\""
+        },
+        "probe": null,
+        "want": "None"
+      }
+    ]
+  },
+  "46": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "['4521', '3']"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "log_line": "\"a 12 b 345 c 6\""
+        },
+        "probe": null,
+        "want": "['12', '345', '6']"
+      }
+    ]
+  },
+  "47": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "10.0.0.9"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "json_text": "'{\"ip\": \"7.7.7.7\", \"status\": \"ok\"}'"
+        },
+        "probe": null,
+        "want": "7.7.7.7"
+      }
+    ]
+  },
+  "48": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "OK"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "status_code": "404"
+        },
+        "probe": null,
+        "want": "Error"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "status_code": "500"
+        },
+        "probe": null,
+        "want": "Error"
+      }
+    ]
+  },
+  "49": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Scanning target..."
+      }
+    ]
+  },
+  "50": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^[\\w.-]+$"
+      }
+    ]
+  },
+  "51": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "9336854cfa4f7ae5643412c75a1d17d5fb1c0c507452565f169d226225805771"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "data": "\"abc\""
+        },
+        "probe": null,
+        "want": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      }
+    ]
+  },
+  "52": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Integrity OK"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "hash2": "\"zzz\""
+        },
+        "probe": null,
+        "want": "File Modified!"
+      }
+    ]
+  },
+  "53": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(caesar_encrypt(\"XYZ\", 3), caesar_encrypt(\"ABC\", 0), caesar_encrypt(\"HELLO\", 13))",
+        "want": "ABC ABC URYYB"
+      }
+    ]
+  },
+  "54": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(caesar_decrypt(\"ABC\", 3), caesar_decrypt(\"HELLO\", 0), caesar_decrypt(\"URYYB\", 13))",
+        "want": "XYZ HELLO HELLO"
+      }
+    ]
+  },
+  "55": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(xor_encrypt(\"AB\", 0), xor_encrypt(\"HELLO\", 7), xor_encrypt(\"\", 3))",
+        "want": "[65, 66] [79, 66, 75, 75, 72] []"
+      }
+    ]
+  },
+  "56": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "b'U2VjcmV0Q29uZmln'"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "data": "\"Hi!\""
+        },
+        "probe": null,
+        "want": "b'SGkh'"
+      }
+    ]
+  },
+  "57": {
+    "free": false,
+    "tests": [
+      {
+        "k": "re",
+        "set": {},
+        "re": "^(True|<re\\.Match object; span=\\(6, 7\\), match='1'>)$"
+      },
+      {
+        "k": "re",
+        "set": {
+          "password": "\"abc\""
+        },
+        "re": "^(False|None)$"
+      },
+      {
+        "k": "re",
+        "set": {
+          "password": "\"a1\""
+        },
+        "re": "^(True|<re\\.Match object; span=\\(1, 2\\), match='1'>)$"
+      }
+    ]
+  },
+  "58": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Weak - Common Password!"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "password": "\"Zx9!long\""
+        },
+        "probe": null,
+        "want": ""
+      },
+      {
+        "k": "eq",
+        "set": {
+          "password": "\"qwerty\""
+        },
+        "probe": null,
+        "want": "Weak - Common Password!"
+      }
+    ]
+  },
+  "59": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Blocked\nAllowed\nBlocked\nAllowed"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "allowed_ports": "[22]"
+        },
+        "probe": null,
+        "want": "Allowed\nBlocked\nBlocked\nBlocked"
+      }
+    ]
+  },
+  "60": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "3"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "logs": "[\"Failed\",\"Failed Failed\",\"ok\"]"
+        },
+        "probe": null,
+        "want": "2"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "logs": "[]"
+        },
+        "probe": null,
+        "want": "0"
+      }
+    ]
+  },
+  "61": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "['192.168.1.5', '10.0.0.9']"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "log_text": "\"a 1.2.3.4 b 255.0.10.9 end\""
+        },
+        "probe": null,
+        "want": "['1.2.3.4', '255.0.10.9']"
+      }
+    ]
+  },
+  "62": {
+    "free": false,
+    "tests": [
+      {
+        "k": "ne",
+        "set": {}
+      },
+      {
+        "k": "e",
+        "set": {
+          "url": "\"http://login-only.com\""
+        }
+      },
+      {
+        "k": "e",
+        "set": {
+          "url": "\"http://verify-only.com\""
+        }
+      },
+      {
+        "k": "ne",
+        "set": {
+          "url": "\"http://verify-login.xyz\""
+        }
+      }
+    ]
+  },
+  "63": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Connection Blocked"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "incoming_ip": "\"1.1.1.1\""
+        },
+        "probe": null,
+        "want": "Connection Allowed"
+      }
+    ]
+  },
+  "64": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "⚠ Insecure Permissions"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "permissions": "\"644\""
+        },
+        "probe": null,
+        "want": ""
+      }
+    ]
+  },
+  "65": {
+    "free": false,
+    "tests": [
+      {
+        "k": "var",
+        "set": {},
+        "re": "^\\d{8}$"
+      }
+    ]
+  },
+  "66": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Account Locked"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "5"
+        },
+        "probe": null,
+        "want": ""
+      },
+      {
+        "k": "eq",
+        "set": {
+          "attempts": "9",
+          "max_attempts": "8"
+        },
+        "probe": null,
+        "want": "Account Locked"
+      }
+    ]
+  },
+  "67": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "db_password=123"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "encoded_config": "base64.b64encode(\"x=1\".encode())"
+        },
+        "probe": null,
+        "want": "x=1"
+      }
+    ]
+  },
+  "68": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(audit_password(\"Secure123\"), audit_password(\"short1\"), audit_password(\"LongPasswordNoDigit\"), audit_password(\"1234567\"), audit_password(\"12345678\"))",
+        "want": "Strong Weak Weak Weak Strong"
+      }
+    ]
+  },
+  "69": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "['10.0.0.1']\n['10.0.0.3']"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "logs": "[\"1.1.1.1 - Blocked\",\"9.9.9.9 - Allowed\"]"
+        },
+        "probe": null,
+        "want": "['1.1.1.1']"
+      }
+    ]
+  },
+  "70": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[ae15c634] High: Unauthorized Access"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "generate_alert(\"X\", \"Low\")",
+        "want": "[4b68ab38] Low: X"
+      }
+    ]
+  },
+  "71": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Calling scan()...\nScanning..."
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "def other():\n    print(\"other\")\nother = log_call(other)\nother()",
+        "want": "Calling scan()...\nother"
+      }
+    ]
+  },
+  "72": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Calling...\nScanning 10.0.0.1"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "scan(host=\"h2\")\nprint(log_call(lambda a, b=2: a + b)(1, b=5))",
+        "want": "Calling...\nScanning h2\nCalling...\n6"
+      }
+    ]
+  },
+  "73": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "20\n21\n22\n23\n24"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(list(port_generator(1, 4)), list(port_generator(5, 5)))",
+        "want": "[1, 2, 3] []"
+      }
+    ]
+  },
+  "74": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "4739"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ports": "[2000, 5, 1001, 1000]"
+        },
+        "probe": null,
+        "want": "3001"
+      }
+    ]
+  },
+  "75": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {},
+        "has": [
+          "with"
+        ],
+        "no": []
+      }
+    ]
+  },
+  "76": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Scan started\nScanning...\nScan ended"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "with ScanSession():\n    print(\"x\")",
+        "want": "Scan started\nx\nScan ended"
+      }
+    ]
+  },
+  "77": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(is_valid_port(0), is_valid_port(65535), is_valid_port(-1), is_valid_port(65536), is_valid_port(8080))",
+        "want": "True True False False True"
+      }
+    ]
+  },
+  "78": {
+    "free": true,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "SecurityEvent(ip='10.0.0.1', severity='High')"
+      }
+    ]
+  },
+  "79": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[21, 22, 80, 443]"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ports1": "[1]",
+          "ports2": "[2, 3]"
+        },
+        "probe": null,
+        "want": "[1, 2, 3]"
+      }
+    ]
+  },
+  "80": {
+    "free": true,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Computing..."
+      }
+    ]
+  },
+  "81": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "{21: 'open', 22: 'open', 80: 'open'}"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "ports": "[1, 2]"
+        },
+        "probe": null,
+        "want": "{1: 'open', 2: 'open'}"
+      }
+    ]
+  },
+  "82": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "1"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "increment_alerts()\nincrement_alerts()\nprint(alert_count)",
+        "want": "3"
+      }
+    ]
+  },
+  "83": {
+    "free": true,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Connected\nLogging..."
+      }
+    ]
+  },
+  "84": {
+    "free": true,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Scanning ports..."
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "try:\n    Scanner()\nexcept TypeError:\n    print(\"abstract\")",
+        "want": "abstract"
+      }
+    ]
+  },
+  "85": {
+    "free": true,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Severity.HIGH"
+      }
+    ]
+  },
+  "86": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {},
+        "has": [
+          "Suspicious activity detected"
+        ],
+        "no": []
+      }
+    ]
+  },
+  "87": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Parser configured"
+      }
+    ]
+  },
+  "88": {
+    "free": false,
+    "tests": [
+      {
+        "k": "run",
+        "set": {}
+      }
+    ]
+  },
+  "89": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "not_set"
+      }
+    ]
+  },
+  "90": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Scan complete"
+      }
+    ]
+  },
+  "91": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Socket created"
+      }
+    ]
+  },
+  "92": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {
+          "packet": "{\"src\":\"A1\",\"dst\":\"B2\",\"protocol\":\"UDP\"}"
+        },
+        "has": [
+          "A1",
+          "B2",
+          "UDP"
+        ],
+        "no": [
+          "10.0.0.5"
+        ]
+      }
+    ]
+  },
+  "93": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Insecure: world-writable"
+      }
+    ]
+  },
+  "94": {
+    "free": false,
+    "tests": [
+      {
+        "k": "has",
+        "set": {},
+        "has": [
+          "safe_load"
+        ],
+        "no": []
+      }
+    ]
+  },
+  "95": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(TestSecurity(\"test_port_valid\").test_port_valid())",
+        "want": "None"
+      }
+    ]
+  },
+  "96": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "OK"
+      }
+    ]
+  },
+  "97": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "Rate limited"
+      },
+      {
+        "k": "eq",
+        "set": {
+          "requested": "2"
+        },
+        "probe": null,
+        "want": ""
+      },
+      {
+        "k": "eq",
+        "set": {
+          "tokens": "5",
+          "requested": "5"
+        },
+        "probe": null,
+        "want": ""
+      }
+    ]
+  },
+  "98": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "['Port 21: Closed', 'Port 22: Open', 'Port 80: Open']"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(scan_report([1, 2, 3], [3]), scan_report([], [1]))",
+        "want": "['Port 1: Closed', 'Port 2: Closed', 'Port 3: Open'] []"
+      }
+    ]
+  },
+  "99": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "[HIGH] Unauthorized access attempt"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "log_event(\"LOW\", \"x y\")",
+        "want": "[LOW] x y"
+      }
+    ]
+  },
+  "100": {
+    "free": false,
+    "tests": [
+      {
+        "k": "eq",
+        "set": {},
+        "probe": null,
+        "want": "2"
+      },
+      {
+        "k": "eq",
+        "set": {},
+        "probe": "print(dashboard_summary([]), dashboard_summary([{\"severity\": \"HIGH\"}]), dashboard_summary([{\"severity\": \"LOW\"}, {\"severity\": \"high\"}]))",
+        "want": "0 1 0"
+      }
+    ]
+  }
+}
